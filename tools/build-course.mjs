@@ -110,7 +110,7 @@ const lessons = [
     speak: {
       repeats: [L("ఇది పాట.", "idi paaTa.", "This is a song."), L("ఇది పాత చొక్కా.", "idi paata cokkaa.", "This is an old shirt.")],
       prompt: "Say: This is a song.",
-      accept: ["idi paaTa", "idi paata", "ఇది పాట"],
+      accept: ["idi paaTa", "idi paaṭa", "ఇది పాట"],
     },
     cards: [
       { id: "c-paata", front: "audio", ...L("పాత", "paata", "old") },
@@ -399,6 +399,11 @@ const lessons = [
       listenAnswer: "water",
       listenChoices: ["asks for water", "asks for a song", "says goodbye"],
       speakPrompt: "Say hello, ask for water, and say you did not understand.",
+      speakAccept: [
+        ["namaskaaram", "namaskaram", "నమస్కారం"],
+        ["naaku niillu kaavaali", "naku nillu kavali", "నాకు నీళ్ళు కావాలి", "నాకు నీళ్లు కావాలి"],
+        ["artham kaaledu", "artham kaledu", "అర్థం కాలేదు"],
+      ],
     },
   }),
   lesson({
@@ -622,6 +627,7 @@ const lessons = [
       lines: [
         L("ఇది మా అమ్మ.", "idi maa amma.", "This is my mother.", "mother"),
         L("నాకు కాఫీ కావాలి.", "naaku kaafii kaavaali.", "I want coffee.", "coffee"),
+        L("కాఫీ లేదు.", "kaafii leedu.", "There is no coffee.", "coffee"),
         L("కాఫీ లేదు. టీ ఉంది.", "kaafii leedu. Tii undi.", "There is no coffee. There is tea.", "tea"),
       ],
       questions: [
@@ -657,6 +663,10 @@ const lessons = [
       listenAnswer: "coffee",
       listenChoices: ["wants coffee, but there is none", "is going to the temple", "is counting to three"],
       speakPrompt: "Name your mother and ask for coffee.",
+      speakAccept: [
+        ["amma", "maa amma", "idi maa amma", "అమ్మ", "మా అమ్మ", "ఇది మా అమ్మ"],
+        ["naaku kaafii kaavaali", "naku kafi kavali", "నాకు కాఫీ కావాలి"],
+      ],
     },
   }),
   lesson({
@@ -821,6 +831,7 @@ const lessons = [
       intro: "Leaving home.",
       lines: [
         L("నేను ఇంటి నుంచి ఆఫీసుకి వెళ్తాను.", "neenu inTi nunci aafiisuki veLtaanu.", "I go from home to the office.", "office"),
+        L("నేను ఆఫీసుకి వెళ్తాను.", "neenu aafiisuki veLtaanu.", "I go to the office.", "office"),
         L("మీరు ఎక్కడికి వెళ్తున్నారు?", "meeru ekkaDiki veLtunnaaru?", "Where are you going?", "go"),
       ],
       questions: [
@@ -854,6 +865,10 @@ const lessons = [
       listenAnswer: "office",
       listenChoices: ["going from home to the office", "asking for water", "naming a song"],
       speakPrompt: "Ask where someone is going, then say you are going home.",
+      speakAccept: [
+        ["meeru ekkaDiki veLtunnaaru", "ekkaDiki veLtunnaaru", "మీరు ఎక్కడికి వెళ్తున్నారు"],
+        ["neenu inTiki veLtaanu", "inTiki veLtaanu", "నేను ఇంటికి వెళ్తాను", "ఇంటికి వెళ్తాను"],
+      ],
     },
   }),
   lesson({
@@ -1055,9 +1070,14 @@ const lessons = [
     },
     cando: {
       listen: "ఇది ఎంత? ఇది ఇవ్వండి. ఆటోలో ఇంటికి వెళ్తాను.",
-      listenAnswer: "shop",
+      listenAnswer: "auto",
       listenChoices: ["buying something, then going home by auto", "singing at a temple", "counting old shirts"],
       speakPrompt: "Ask how much this is, ask for it, and say you are going home.",
+      speakAccept: [
+        ["idi enta", "ఇది ఎంత"],
+        ["idi ivvanDi", "idi ivvandi", "ఇది ఇవ్వండి"],
+        ["inTiki veLtaanu", "intiki veltanu", "ఇంటికి వెళ్తాను", "నేను ఇంటికి వెళ్తాను"],
+      ],
     },
   }),
 ];

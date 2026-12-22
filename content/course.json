@@ -313,7 +313,7 @@
         "prompt": "Say: This is a song.",
         "accept": [
           "idi paaTa",
-          "idi paata",
+          "idi paaṭa",
           "ఇది పాట"
         ]
       },
@@ -1165,7 +1165,25 @@
           "asks for a song",
           "says goodbye"
         ],
-        "speakPrompt": "Say hello, ask for water, and say you did not understand."
+        "speakPrompt": "Say hello, ask for water, and say you did not understand.",
+        "speakAccept": [
+          [
+            "namaskaaram",
+            "namaskaram",
+            "నమస్కారం"
+          ],
+          [
+            "naaku niillu kaavaali",
+            "naku nillu kavali",
+            "నాకు నీళ్ళు కావాలి",
+            "నాకు నీళ్లు కావాలి"
+          ],
+          [
+            "artham kaaledu",
+            "artham kaledu",
+            "అర్థం కాలేదు"
+          ]
+        ]
       }
     },
     {
@@ -1798,6 +1816,12 @@
             "image": "coffee"
           },
           {
+            "te": "కాఫీ లేదు.",
+            "roman": "kaafii leedu.",
+            "en": "There is no coffee.",
+            "image": "coffee"
+          },
+          {
             "te": "కాఫీ లేదు. టీ ఉంది.",
             "roman": "kaafii leedu. Tii undi.",
             "en": "There is no coffee. There is tea.",
@@ -1894,7 +1918,22 @@
           "is going to the temple",
           "is counting to three"
         ],
-        "speakPrompt": "Name your mother and ask for coffee."
+        "speakPrompt": "Name your mother and ask for coffee.",
+        "speakAccept": [
+          [
+            "amma",
+            "maa amma",
+            "idi maa amma",
+            "అమ్మ",
+            "మా అమ్మ",
+            "ఇది మా అమ్మ"
+          ],
+          [
+            "naaku kaafii kaavaali",
+            "naku kafi kavali",
+            "నాకు కాఫీ కావాలి"
+          ]
+        ]
       }
     },
     {
@@ -2337,6 +2376,12 @@
             "image": "office"
           },
           {
+            "te": "నేను ఆఫీసుకి వెళ్తాను.",
+            "roman": "neenu aafiisuki veLtaanu.",
+            "en": "I go to the office.",
+            "image": "office"
+          },
+          {
             "te": "మీరు ఎక్కడికి వెళ్తున్నారు?",
             "roman": "meeru ekkaDiki veLtunnaaru?",
             "en": "Where are you going?",
@@ -2418,7 +2463,20 @@
           "asking for water",
           "naming a song"
         ],
-        "speakPrompt": "Ask where someone is going, then say you are going home."
+        "speakPrompt": "Ask where someone is going, then say you are going home.",
+        "speakAccept": [
+          [
+            "meeru ekkaDiki veLtunnaaru",
+            "ekkaDiki veLtunnaaru",
+            "మీరు ఎక్కడికి వెళ్తున్నారు"
+          ],
+          [
+            "neenu inTiki veLtaanu",
+            "inTiki veLtaanu",
+            "నేను ఇంటికి వెళ్తాను",
+            "ఇంటికి వెళ్తాను"
+          ]
+        ]
       }
     },
     {
@@ -2972,13 +3030,30 @@
       },
       "cando": {
         "listen": "ఇది ఎంత? ఇది ఇవ్వండి. ఆటోలో ఇంటికి వెళ్తాను.",
-        "listenAnswer": "shop",
+        "listenAnswer": "auto",
         "listenChoices": [
           "buying something, then going home by auto",
           "singing at a temple",
           "counting old shirts"
         ],
-        "speakPrompt": "Ask how much this is, ask for it, and say you are going home."
+        "speakPrompt": "Ask how much this is, ask for it, and say you are going home.",
+        "speakAccept": [
+          [
+            "idi enta",
+            "ఇది ఎంత"
+          ],
+          [
+            "idi ivvanDi",
+            "idi ivvandi",
+            "ఇది ఇవ్వండి"
+          ],
+          [
+            "inTiki veLtaanu",
+            "intiki veltanu",
+            "ఇంటికి వెళ్తాను",
+            "నేను ఇంటికి వెళ్తాను"
+          ]
+        ]
       }
     }
   ]

@@ -1,3 +1,41 @@
+const LANGUAGE_AGES = [
+  {
+    id: "age-1",
+    years: 1,
+    afterLesson: "l01",
+    label: "1 year old",
+    blurb: "First words: this, that, and naming what you see.",
+  },
+  {
+    id: "age-2",
+    years: 2,
+    afterLesson: "l07",
+    label: "2 years old",
+    blurb: "Short survival talk: greet, ask for water, and say you did not understand.",
+  },
+  {
+    id: "age-3",
+    years: 3,
+    afterLesson: "l12",
+    label: "3 years old",
+    blurb: "People and wants: name family and ask for what you need.",
+  },
+  {
+    id: "age-4",
+    years: 4,
+    afterLesson: "l16",
+    label: "4 years old",
+    blurb: "Places and movement: say where you are going.",
+  },
+  {
+    id: "age-5",
+    years: 5,
+    afterLesson: "l20",
+    label: "5 years old",
+    blurb: "Everyday talk: shop, auto, and greet at home.",
+  },
+];
+
 const STEPS = ["ear", "scene", "pattern", "speak", "review", "story"];
 const STEP_LABELS = {
   ear: "Ear",
@@ -6,6 +44,7 @@ const STEP_LABELS = {
   speak: "Speak",
   review: "Review",
   story: "Story",
+  cando: "Can-do",
 };
 
 const state = {
@@ -22,23 +61,43 @@ const state = {
   patternHeard: 0,
   showGloss: false,
   showTip: false,
+  attempted: false,
   feedback: "",
+  feedbackKind: "",
   reviewQueue: [],
   reviewIndex: 0,
+  reviewRevealed: false,
+  reviewTried: false,
+  storyHeard: false,
+  candoPhase: "listen",
+  candoHeard: false,
+  week0Index: 0,
+  week0Trials: [],
+  earPick: null,
+  earBusy: false,
   scriptPack: 0,
   scriptItem: 0,
   scriptScore: 0,
   recorder: null,
   chunks: [],
+  recorded: false,
   lastHeard: "",
+  certificate: null,
+  micStream: null,
+  showScriptChart: false,
 };
 
 const stage = document.getElementById("stage");
 const romanToggle = document.getElementById("romanToggle");
 const scriptToggle = document.getElementById("scriptToggle");
+const paceSlow = document.getElementById("paceSlow");
+const paceNatural = document.getElementById("paceNatural");
 
 function todayStamp() {
-  return new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
 }
 
 function defaultProgress() {
@@ -50,13 +109,36 @@ function defaultProgress() {
     listenMs: 0,
     romanization: true,
     script: true,
+    audioSlow: true,
+    seenIntro: false,
+    week0Done: false,
+    canDoPassed: [],
+    certificates: [],
     newCardsToday: 0,
     newCardsDate: todayStamp(),
   };
 }
 
+function migrateProgress(raw) {
+  const base = defaultProgress();
+  const progress = { ...base, ...(raw || {}) };
+  progress.cards = progress.cards || {};
+  progress.completedLessons = progress.completedLessons || [];
+  progress.canDoPassed = progress.canDoPassed || [];
+  progress.certificates = progress.certificates || [];
+  LANGUAGE_AGES.forEach((age) => {
+    if (progress.completedLessons.includes(age.afterLesson) && !progress.certificates.includes(age.id)) {
+      progress.certificates.push(age.id);
+    }
+  });
+  if (progress.seenIntro == null) progress.seenIntro = progress.completedLessons.length > 0;
+  if (progress.audioSlow == null) progress.audioSlow = true;
+  if (progress.week0Done == null) progress.week0Done = false;
+  return progress;
+}
+
 function fsrsDefault() {
-  return { stability: 0.4, difficulty: 5, due: Date.now(), reps: 0, lapses: 0 };
+  return { stability: 0.4, difficulty: 5, due: Date.now() + 24 * 60 * 60 * 1000, reps: 0, lapses: 0 };
 }
 
 function schedule(card, rating) {
@@ -90,10 +172,14 @@ async function loadContent() {
 
 async function loadProgress() {
   if (window.teluguPC?.isDesktop) {
-    return (await window.teluguPC.loadProgress()) || defaultProgress();
+    return migrateProgress(await window.teluguPC.loadProgress());
   }
   const raw = localStorage.getItem("telugu-pc-progress");
-  return raw ? JSON.parse(raw) : defaultProgress();
+  try {
+    return migrateProgress(raw ? JSON.parse(raw) : null);
+  } catch {
+    return defaultProgress();
+  }
 }
 
 async function saveProgress() {
@@ -115,6 +201,20 @@ function nextLesson() {
   return state.course.lessons.find((lesson) => !state.progress.completedLessons.includes(lesson.id));
 }
 
+function earnedAges() {
+  return LANGUAGE_AGES.filter((age) => state.progress.certificates.includes(age.id));
+}
+
+function currentLanguageAge() {
+  const earned = earnedAges();
+  return earned.length ? earned[earned.length - 1] : null;
+}
+
+function languageAgeLabel() {
+  const age = currentLanguageAge();
+  return age ? age.label : "Just starting";
+}
+
 function lessonUnlocked(lesson, index) {
   if (index === 0) return true;
   const prev = state.course.lessons[index - 1];
@@ -122,7 +222,7 @@ function lessonUnlocked(lesson, index) {
 }
 
 function pic(key) {
-  return window.PICTURES[key] || "🖼️";
+  return window.pictureHtml ? window.pictureHtml(key) : window.PICTURES[key] || window.PICTURES.fallback;
 }
 
 function showRoman() {
@@ -130,6 +230,17 @@ function showRoman() {
 }
 function showScript() {
   return scriptToggle.checked;
+}
+
+function audioSlow() {
+  return state.progress.audioSlow !== false;
+}
+
+function setPace(slow) {
+  state.progress.audioSlow = slow;
+  paceSlow.classList.toggle("on", slow);
+  paceNatural.classList.toggle("on", !slow);
+  saveProgress();
 }
 
 function lineHtml(line, { gloss = false } = {}) {
@@ -140,16 +251,137 @@ function lineHtml(line, { gloss = false } = {}) {
   `;
 }
 
-function hashText(text) {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i += 1) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return (h >>> 0).toString(16);
+function feedbackHtml() {
+  const kind = state.feedbackKind ? ` ${state.feedbackKind}` : "";
+  return `<p class="feedback${kind}">${state.feedback || ""}</p>`;
 }
 
-async function speak(text, { slow = true, voice = "shruti" } = {}) {
+function earChoiceClass(choiceSame) {
+  if (!state.earPick || state.earPick.same !== choiceSame) return "choice";
+  return state.earPick.ok ? "choice correct" : "choice wrong";
+}
+
+function earChoiceButtons() {
+  return `
+    <div class="row ear-choices" style="margin-top:16px">
+      <button class="${earChoiceClass(true)}" data-same="true">Same</button>
+      <button class="${earChoiceClass(false)}" data-same="false">Different</button>
+    </div>
+  `;
+}
+
+function earFeedbackHtml() {
+  if (state.earPick && !state.earPick.ok) {
+    return `<p class="feedback bad">Try again</p>`;
+  }
+  return feedbackHtml();
+}
+
+function clearEarPick() {
+  state.earPick = null;
+  state.earBusy = false;
+}
+
+function setFeedback(text, kind = "") {
+  state.feedback = text;
+  state.feedbackKind = kind;
+}
+
+function lessonSteps(lesson) {
+  return lesson?.cando ? [...STEPS, "cando"] : STEPS;
+}
+
+function currentStep() {
+  return lessonSteps(state.lesson)[state.stepIndex];
+}
+
+function sceneLineFor(lesson, question) {
+  if (!question) return lesson.scene.lines[0];
+  return (
+    lesson.scene.lines.find((line) => line.te === question.say) || {
+      te: question.say,
+      roman: "",
+      en: "",
+      image: question.answer,
+    }
+  );
+}
+
+function preserveRetroflex(text) {
+  return String(text || "")
+    .replace(/T/g, "\u0001")
+    .replace(/D/g, "\u0002")
+    .replace(/N/g, "\u0003")
+    .replace(/L/g, "\u0004")
+    .replace(/ṭ/g, "\u0001")
+    .replace(/ḍ/g, "\u0002")
+    .replace(/ṇ/g, "\u0003")
+    .replace(/ḷ/g, "\u0004");
+}
+
+function normalizeAnswer(text) {
+  return preserveRetroflex(text)
+    .toLowerCase()
+    .replace(/[.,!?;:'"“”‘’]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function levenshtein(a, b) {
+  const rows = a.length + 1;
+  const cols = b.length + 1;
+  const grid = Array.from({ length: rows }, () => new Array(cols).fill(0));
+  for (let i = 0; i < rows; i += 1) grid[i][0] = i;
+  for (let j = 0; j < cols; j += 1) grid[0][j] = j;
+  for (let i = 1; i < rows; i += 1) {
+    for (let j = 1; j < cols; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      grid[i][j] = Math.min(grid[i - 1][j] + 1, grid[i][j - 1] + 1, grid[i - 1][j - 1] + cost);
+    }
+  }
+  return grid[a.length][b.length];
+}
+
+function collapseRetroflex(text) {
+  return text.replace(/\u0001/g, "t").replace(/\u0002/g, "d").replace(/\u0003/g, "n").replace(/\u0004/g, "l");
+}
+
+function closeEnough(value, target) {
+  if (!value || !target) return false;
+  if (value === target) return true;
+  if (collapseRetroflex(value) === collapseRetroflex(target)) return false;
+  if (target.length <= 8) return false;
+  const limit = Math.max(1, Math.floor(target.length * 0.15));
+  return levenshtein(value, target) <= limit;
+}
+
+function matchesAccept(value, acceptList) {
+  const spoken = normalizeAnswer(value);
+  if (!spoken) return false;
+  return (acceptList || []).some((item) => closeEnough(spoken, normalizeAnswer(item)));
+}
+
+function canDoListenOk(check, picked) {
+  if (picked === check.listenAnswer) return true;
+  const needle = String(check.listenAnswer || "").toLowerCase();
+  if (picked.toLowerCase().includes(needle)) return true;
+  const matched = check.listenChoices.find((choice) => choice.toLowerCase().includes(needle));
+  if (matched) return picked === matched;
+  return false;
+}
+
+function matchesCanDoSpeak(value, groups) {
+  const spoken = normalizeAnswer(value);
+  if (!spoken || !groups?.length) return false;
+  return groups.every((group) =>
+    group.some((item) => {
+      const target = normalizeAnswer(item);
+      return spoken.includes(target) || closeEnough(spoken, target);
+    })
+  );
+}
+
+async function speak(text, { slow = audioSlow(), voice = "shruti" } = {}) {
   if (!text) return;
   state.lastHeard = text;
   const key = `${voice}|${slow ? "slow" : "natural"}|${text}`;
@@ -158,11 +390,17 @@ async function speak(text, { slow = true, voice = "shruti" } = {}) {
   if (file) {
     const prefix = window.teluguPC?.isDesktop ? "../content/audio/" : "/content/audio/";
     const audio = new Audio(file.startsWith("/") || file.startsWith("http") ? file : `${prefix}${file}`);
-    await audio.play().catch(() => speakFallback(text, slow));
-    await new Promise((resolve) => {
-      audio.onended = resolve;
-      audio.onerror = resolve;
+    let played = true;
+    await audio.play().catch(async () => {
+      played = false;
+      await speakFallback(text, slow);
     });
+    if (played) {
+      await new Promise((resolve) => {
+        audio.onended = resolve;
+        audio.onerror = resolve;
+      });
+    }
   } else {
     await speakFallback(text, slow);
   }
@@ -191,6 +429,7 @@ function speakFallback(text, slow) {
 
 function setView(view) {
   state.view = view;
+  setFeedback("");
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === view);
   });
@@ -198,6 +437,11 @@ function setView(view) {
 }
 
 function startLesson(lesson) {
+  const replaying = state.progress.completedLessons.includes(lesson.id);
+  if (dueCards().length && !replaying) {
+    setView("review");
+    return;
+  }
   state.lesson = lesson;
   state.stepIndex = 0;
   state.earIndex = 0;
@@ -205,14 +449,57 @@ function startLesson(lesson) {
   state.patternHeard = 0;
   state.showGloss = false;
   state.showTip = false;
-  state.feedback = "";
+  state.attempted = false;
+  state.reviewQueue = [];
+  state.reviewIndex = 0;
+  state.reviewRevealed = false;
+  state.reviewTried = false;
+  state.storyHeard = false;
+  state.candoPhase = "listen";
+  state.candoHeard = false;
+  state.recorded = false;
+  state.chunks = [];
+  clearEarPick();
+  setFeedback("");
   state.view = "lesson";
   render();
   playCurrent();
 }
 
-function currentStep() {
-  return STEPS[state.stepIndex];
+function startWeek0() {
+  const trials = [];
+  (state.earPack?.contrasts || []).forEach((contrast) => {
+    contrast.pairs.forEach((pair) => {
+      trials.push({
+        a: pair.a,
+        b: pair.b,
+        same: false,
+        hint: `${pair.aRoman} / ${pair.bRoman}`,
+        title: contrast.title,
+      });
+      trials.push({
+        a: pair.a,
+        b: pair.a,
+        same: true,
+        hint: pair.aRoman,
+        title: contrast.title,
+      });
+    });
+  });
+  state.week0Trials = trials;
+  state.week0Index = 0;
+  clearEarPick();
+  setFeedback("Listen to both voices. Then choose same or different.");
+  state.view = "week0";
+  render();
+  playWeek0();
+}
+
+async function playWeek0() {
+  const trial = state.week0Trials[state.week0Index];
+  if (!trial) return;
+  await speak(trial.a, { voice: "shruti" });
+  await speak(trial.b, { voice: "mohan" });
 }
 
 async function playCurrent() {
@@ -233,12 +520,47 @@ async function playCurrent() {
     if (item) await speak(item.te);
   } else if (step === "speak") {
     if (lesson.speak.repeats[0]) await speak(lesson.speak.repeats[0].te);
+  } else if (step === "review") {
+    const card = state.reviewQueue[state.reviewIndex];
+    if (card) await speak(card.te);
   } else if (step === "story") {
     for (const line of lesson.story.lines) await speak(line.te);
+    state.storyHeard = true;
+  } else if (step === "cando" && lesson.cando) {
+    await speak(lesson.cando.listen);
+    state.candoHeard = true;
   }
 }
 
+function renderIntro() {
+  stage.innerHTML = `
+    <div class="banner">Audio is development Telugu speech until a native speaker records and reviews every line.</div>
+    <h1>Spoken Telugu, listen first</h1>
+    <p class="lead">This course teaches everyday spoken Telugu. Meaning comes from pictures and audio.</p>
+    <div class="panel">
+      <ul class="intro-list">
+        <li>Listen first. English stays hidden until you try or tap Show English.</li>
+        <li>English is a backup, not the lesson.</li>
+        <li>Script Lab is optional. Speaking and listening lead.</li>
+        <li>Slow audio is the default. Switch to Natural when you want a faster clip.</li>
+      </ul>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="beginCourse">Start with ear practice</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("beginCourse").onclick = async () => {
+    state.progress.seenIntro = true;
+    await saveProgress();
+    startWeek0();
+  };
+}
+
 function renderHome() {
+  if (!state.progress.seenIntro) {
+    renderIntro();
+    return;
+  }
   const lesson = nextLesson();
   const due = dueCards().length;
   const listenLabel =
@@ -254,25 +576,139 @@ function renderHome() {
       <div class="panel"><div class="muted">Due cards</div><div class="stat">${due}</div></div>
       <div class="panel"><div class="muted">Understood listening</div><div class="stat">${listenLabel}</div></div>
     </div>
+    <div class="panel certificate-mini" style="margin-top:16px">
+      <div class="muted">Language age</div>
+      <div class="stat">${languageAgeLabel()}</div>
+      <p class="muted">${currentLanguageAge() ? currentLanguageAge().blurb : "Finish lesson 1 to earn your first mini certificate."}</p>
+      ${
+        earnedAges().length
+          ? `<div class="cert-row">${earnedAges()
+              .map((age) => `<span class="cert-pill">${age.label}</span>`)
+              .join("")}</div>`
+          : ""
+      }
+    </div>
+    ${
+      state.progress.week0Done
+        ? ""
+        : `<div class="panel" style="margin-top:16px">
+            <h2>Week 0 ear practice</h2>
+            <p class="muted">${
+              state.progress.completedLessons.length
+                ? "Optional ear practice for short vs long vowels and dental vs retroflex, in two voices."
+                : "Hear short vs long vowels and dental vs retroflex, in two voices, before the first lesson."
+            }</p>
+            <button class="btn" id="startWeek0">Start ear practice</button>
+          </div>`
+    }
     <div class="panel" style="margin-top:16px">
       <h2>${lesson ? lesson.title : "Course complete"}</h2>
       <p class="muted">${lesson ? lesson.goal : "You finished the first 20 lessons."}</p>
+      ${due ? `<p>Due reviews are waiting. Finish those cards before a new lesson.</p>` : ""}
       <div class="row">
-        ${lesson ? `<button class="btn" id="startToday">Start today's session</button>` : ""}
+        ${lesson ? `<button class="btn" id="startToday">${due ? "Review first" : "Start today's session"}</button>` : ""}
         <button class="btn secondary" id="goReview">Review due cards</button>
       </div>
     </div>
   `;
-  document.getElementById("startToday")?.addEventListener("click", () => startLesson(lesson));
+  document.getElementById("startWeek0")?.addEventListener("click", () => startWeek0());
+  document.getElementById("startToday")?.addEventListener("click", () => {
+    if (due) setView("review");
+    else startLesson(lesson);
+  });
   document.getElementById("goReview")?.addEventListener("click", () => setView("review"));
 }
 
+function renderWeek0() {
+  const trial = state.week0Trials[state.week0Index];
+  if (!trial) {
+    stage.innerHTML = `
+      <h1>Week 0 ear practice</h1>
+      <div class="panel">
+        <p>You finished the ear pack. Next, start today's lesson and listen before you look at English.</p>
+        <button class="btn" id="week0Done">Go to Today</button>
+      </div>
+    `;
+    document.getElementById("week0Done").onclick = () => setView("home");
+    return;
+  }
+  stage.innerHTML = `
+    <h1>Week 0 ear practice</h1>
+    <p class="lead">${trial.title}. Two voices: Shruti, then Mohan.</p>
+    <div class="panel">
+      <p>Are the two words the same or different?</p>
+      <div class="row">
+        <button class="btn" id="replayWeek0">Replay</button>
+      </div>
+      ${earChoiceButtons()}
+      ${earFeedbackHtml()}
+    </div>
+  `;
+  document.getElementById("replayWeek0").onclick = () => playWeek0();
+  stage.querySelectorAll("[data-same]").forEach((btn) => {
+    btn.onclick = async () => {
+      if (state.earBusy) return;
+      const guess = btn.dataset.same === "true";
+      const ok = guess === trial.same;
+      state.earPick = { same: guess, ok };
+      if (ok) {
+        state.earBusy = true;
+        setFeedback("Heard it. Next pair.", "good");
+        renderWeek0();
+        await new Promise((resolve) => setTimeout(resolve, 550));
+        state.week0Index += 1;
+        clearEarPick();
+        if (state.week0Index >= state.week0Trials.length) {
+          state.progress.week0Done = true;
+          await saveProgress();
+        }
+        setFeedback("");
+        renderWeek0();
+        if (state.week0Index < state.week0Trials.length) playWeek0();
+      } else {
+        setFeedback("Try again", "bad");
+        renderWeek0();
+      }
+    };
+  });
+}
+
+function renderCertificate() {
+  const cert = state.certificate;
+  if (!cert) {
+    setView("home");
+    return;
+  }
+  stage.innerHTML = `
+    <div class="banner">Audio is development Telugu speech until a native speaker records and reviews every line.</div>
+    <div class="certificate panel">
+      <div class="cert-mark te">తె</div>
+      <p class="muted">Mini certificate</p>
+      <h1>${cert.newAge ? cert.age.label : "Lesson complete"}</h1>
+      <p class="cert-age">Language age: ${cert.age ? cert.age.label : "Just starting"}</p>
+      <p>${cert.newAge ? cert.age.blurb : `You finished ${cert.lessonTitle}.`}</p>
+      <p class="muted">This is a course milestone for spoken Telugu.</p>
+      <button class="btn" id="certContinue">Continue</button>
+    </div>
+  `;
+  document.getElementById("certContinue").onclick = () => {
+    state.certificate = null;
+    setView("home");
+  };
+}
+
 function renderPath() {
-  stage.innerHTML = `<h1>Path</h1><p class="lead">Finish each lesson loop to unlock the next. Unit checks sit at the end of each unit.</p>`;
+  stage.innerHTML = `<h1>Path</h1><p class="lead">Finish each lesson loop to unlock the next. Unit checks sit at the end of each unit.</p>
+    <div class="panel certificate-mini" style="margin-bottom:16px">
+      <div class="muted">Language age</div>
+      <div class="stat">${languageAgeLabel()}</div>
+      <p class="muted">${earnedAges().length ? earnedAges().map((age) => age.label).join(" · ") : "Certificates appear as you finish lessons."}</p>
+    </div>`;
   state.course.units.forEach((unit) => {
     const wrap = document.createElement("section");
     wrap.className = "path-unit panel";
-    wrap.innerHTML = `<h2>${unit.title}</h2><p class="muted">${unit.cando}</p>`;
+    const passed = state.progress.canDoPassed.includes(unit.id);
+    wrap.innerHTML = `<h2>${unit.title}</h2><p class="muted">${unit.cando}</p><p class="muted">${passed ? "Can-do check passed." : "Can-do check still open."}</p>`;
     state.course.lessons.forEach((lesson, index) => {
       if (lesson.unitId !== unit.id) return;
       const done = state.progress.completedLessons.includes(lesson.id);
@@ -299,12 +735,17 @@ function renderReview() {
     <h1>Review</h1>
     <p class="lead">${queue.length} due. Front of the card is audio or a picture, never English alone.</p>
     <div class="panel">
-      <div class="picture">${card.front === "picture" ? pic(card.image) : "🔊"}</div>
-      ${card.front === "picture" && showScript() ? `<p class="muted">Say the Telugu for this picture.</p>` : ""}
+      <div class="picture">${card.front === "picture" ? pic(card.image) : pic("sounds")}</div>
+      ${card.front === "picture" ? `<p class="muted">Say or type the Telugu for this picture.</p>` : `<p class="muted">Listen, then recall the Telugu.</p>`}
       <div class="row" style="margin-top:12px">
         <button class="btn" id="playCard">Play</button>
         <button class="btn secondary" id="revealCard">Reveal</button>
       </div>
+      <div class="row" style="margin-top:12px">
+        <input id="reviewInput" type="text" placeholder="Type Telugu or romanization" />
+        <button class="btn" id="checkReview">Check recall</button>
+      </div>
+      ${feedbackHtml()}
       <div id="cardBack" hidden>
         ${lineHtml(card, { gloss: true })}
         <div class="row" style="margin-top:12px">
@@ -319,15 +760,35 @@ function renderReview() {
   document.getElementById("playCard").onclick = () => speak(card.te);
   document.getElementById("revealCard").onclick = () => {
     document.getElementById("cardBack").hidden = false;
+    setFeedback("English is showing now. Rate how well you recalled it.");
+    renderReviewKeepBack(card);
+  };
+  document.getElementById("checkReview").onclick = () => {
+    const value = document.getElementById("reviewInput").value;
+    const ok = matchesAccept(value, [card.te, card.roman]);
+    setFeedback(ok ? "Yes. Reveal the card and rate it." : "Not yet. Play again, then try the Telugu.", ok ? "good" : "bad");
+    const input = value;
+    renderReview();
+    document.getElementById("reviewInput").value = input;
+    if (ok) document.getElementById("cardBack").hidden = false;
   };
   stage.querySelectorAll("[data-rate]").forEach((btn) => {
     btn.onclick = async () => {
       state.progress.cards[card.id] = schedule(state.progress.cards[card.id], Number(btn.dataset.rate));
+      setFeedback("");
       await saveProgress();
       renderReview();
     };
   });
   speak(card.te);
+}
+
+function renderReviewKeepBack(card) {
+  renderReview();
+  const back = document.getElementById("cardBack");
+  if (back) back.hidden = false;
+  const play = document.getElementById("playCard");
+  if (play) play.onclick = () => speak(card.te);
 }
 
 function renderScript() {
@@ -342,17 +803,28 @@ function renderScript() {
         .join("")}
     </div>
     <div class="panel">
-      <div class="big-te te">${item.te}</div>
-      <p class="muted">${item.hint}</p>
+      ${showScript() ? `<div class="big-te te">${item.te}</div>` : `<p class="muted">Listen, then choose the sound.</p>`}
       <div class="row">
         <button class="btn" id="playLetter">Play</button>
+        <button class="btn secondary" id="toggleChart">${state.showScriptChart ? "Hide chart" : "Show chart"}</button>
       </div>
       <div class="choice-grid" style="margin-top:16px" id="letterChoices"></div>
-      <p>${state.feedback}</p>
+      ${feedbackHtml()}
     </div>
-    <div class="script-grid" style="margin-top:16px">
-      ${pack.items.map((it) => `<div class="letter"><div class="te">${it.te}</div><div class="muted">${it.roman}</div></div>`).join("")}
-    </div>
+    ${
+      state.showScriptChart
+        ? `<div class="script-grid" style="margin-top:16px">
+            ${pack.items
+              .map(
+                (it) =>
+                  `<div class="letter">${showScript() ? `<div class="te">${it.te}</div>` : ""}${
+                    showRoman() ? `<div class="muted">${it.roman}</div>` : ""
+                  }</div>`
+              )
+              .join("")}
+          </div>`
+        : ""
+    }
   `;
   const choices = [item, ...pack.items.filter((x) => x.te !== item.te).sort(() => Math.random() - 0.5).slice(0, 2)];
   choices.sort(() => Math.random() - 0.5);
@@ -360,10 +832,11 @@ function renderScript() {
   choices.forEach((choice) => {
     const btn = document.createElement("button");
     btn.className = "choice";
-    btn.textContent = choice.roman;
+    btn.textContent = showRoman() ? choice.roman : showScript() ? choice.te : "Sound";
+    if (!showRoman() && showScript()) btn.classList.add("te");
     btn.onclick = () => {
       const ok = choice.te === item.te;
-      state.feedback = ok ? "Yes." : `That was ${item.roman}.`;
+      setFeedback(ok ? "Yes." : "Try again.", ok ? "good" : "bad");
       if (ok) {
         state.scriptItem = (state.scriptItem + 1) % pack.items.length;
       }
@@ -371,12 +844,16 @@ function renderScript() {
     };
     box.appendChild(btn);
   });
+  document.getElementById("toggleChart").onclick = () => {
+    state.showScriptChart = !state.showScriptChart;
+    renderScript();
+  };
   document.getElementById("playLetter").onclick = () => speak(item.te);
   stage.querySelectorAll("[data-pack]").forEach((btn) => {
     btn.onclick = () => {
       state.scriptPack = Number(btn.dataset.pack);
       state.scriptItem = 0;
-      state.feedback = "";
+      setFeedback("");
       renderScript();
     };
   });
@@ -384,7 +861,9 @@ function renderScript() {
 
 function lessonChrome(inner) {
   const lesson = state.lesson;
+  const steps = lessonSteps(lesson);
   stage.innerHTML = `
+    <div class="banner">Audio is development Telugu speech until a native speaker records and reviews every line.</div>
     <div class="lesson-head">
       <div>
         <h1>${lesson.title}</h1>
@@ -393,11 +872,28 @@ function lessonChrome(inner) {
       <button class="btn ghost" id="exitLesson">Back</button>
     </div>
     <div class="steps">
-      ${STEPS.map((step, i) => `<span class="step-pill ${i === state.stepIndex ? "on" : ""}">${STEP_LABELS[step]}</span>`).join("")}
+      ${steps.map((step, i) => `<span class="step-pill ${i === state.stepIndex ? "on" : ""}">${STEP_LABELS[step]}</span>`).join("")}
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ${audioSlow() ? "" : "secondary"}" id="lessonSlow">Slow</button>
+      <button class="btn ${audioSlow() ? "secondary" : ""}" id="lessonNatural">Natural</button>
     </div>
     <div class="panel" style="margin-top:16px">${inner}</div>
   `;
   document.getElementById("exitLesson").onclick = () => setView("path");
+  document.getElementById("lessonSlow").onclick = () => {
+    setPace(true);
+    renderLesson();
+  };
+  document.getElementById("lessonNatural").onclick = () => {
+    setPace(false);
+    renderLesson();
+  };
+}
+
+function glossBlock(line) {
+  if (state.showGloss) return lineHtml(line, { gloss: true });
+  return `${lineHtml(line, { gloss: false })}<div class="hidden-gloss"><p class="muted">Listen first. English stays hidden until you try or ask.</p></div>`;
 }
 
 function renderLesson() {
@@ -408,95 +904,130 @@ function renderLesson() {
     lessonChrome(`
       <h2>Ear warmup</h2>
       <p>${lesson.ear.prompt}</p>
+      <p class="muted">Heard ${state.earIndex + 1} of ${lesson.ear.trials.length}. Two voices play in turn.</p>
       <div class="row">
         <button class="btn" id="replay">Replay</button>
       </div>
-      <div class="row" style="margin-top:16px">
-        <button class="choice" data-same="true">Same</button>
-        <button class="choice" data-same="false">Different</button>
-      </div>
-      <p>${state.feedback}</p>
+      ${earChoiceButtons()}
+      ${earFeedbackHtml()}
     `);
     document.getElementById("replay").onclick = () => playCurrent();
     stage.querySelectorAll("[data-same]").forEach((btn) => {
-      btn.onclick = () => {
+      btn.onclick = async () => {
+        if (state.earBusy) return;
         const guess = btn.dataset.same === "true";
-        if (guess === trial.same) {
-          state.feedback = "Heard it.";
+        const ok = guess === trial.same;
+        state.earPick = { same: guess, ok };
+        if (ok) {
+          state.earBusy = true;
+          setFeedback("Heard it. Next sound.", "good");
+          renderLesson();
+          await new Promise((resolve) => setTimeout(resolve, 550));
           state.earIndex += 1;
+          clearEarPick();
           if (state.earIndex >= lesson.ear.trials.length) advanceStep();
           else {
+            setFeedback("");
             renderLesson();
             playCurrent();
           }
         } else {
-          state.feedback = `Listen again. ${trial.hint}`;
+          setFeedback("Try again", "bad");
           renderLesson();
         }
       };
     });
   } else if (step === "scene") {
     const q = lesson.scene.questions[state.sceneIndex];
-    const line = lesson.scene.lines[Math.min(state.sceneIndex, lesson.scene.lines.length - 1)];
+    const line = sceneLineFor(lesson, q);
     lessonChrome(`
       <h2>Picture scene</h2>
       <p>${lesson.scene.intro}</p>
-      <div class="picture">${pic(line.image || lesson.image)}</div>
-      ${state.showGloss ? lineHtml(line, { gloss: true }) : `<p class="muted">Listen first. Gloss stays hidden until you try.</p>`}
+      <div class="picture">${pic(line.image || q?.answer || lesson.image)}</div>
+      ${glossBlock(line)}
       <div class="row" style="margin:12px 0">
         <button class="btn" id="replay">Replay</button>
         <button class="btn secondary" id="showGloss">Show English</button>
       </div>
+      <p class="muted">Tap the picture that matches the line you just heard.</p>
       <div class="choice-grid">
-        ${(q ? q.choices : []).map((choice) => `<button class="choice" data-choice="${choice}"><div class="picture" style="min-height:90px;font-size:42px">${pic(choice)}</div><div>${choice}</div></button>`).join("")}
+        ${(q ? q.choices : [])
+          .map(
+            (choice) =>
+              `<button class="choice" data-choice="${choice}" aria-label="${choice}">${pic(choice)}</button>`
+          )
+          .join("")}
       </div>
-      <p>${state.feedback}</p>
+      ${feedbackHtml()}
     `);
     document.getElementById("replay").onclick = () => playCurrent();
     document.getElementById("showGloss").onclick = () => {
       state.showGloss = true;
+      setFeedback("English is a backup. Replay the Telugu after you read it.");
       renderLesson();
     };
     stage.querySelectorAll("[data-choice]").forEach((btn) => {
       btn.onclick = () => {
         if (!q) return;
+        state.attempted = true;
         if (btn.dataset.choice === q.answer) {
-          state.feedback = "Yes.";
+          setFeedback("Yes. That picture matches the line.", "good");
           state.showGloss = true;
           state.sceneIndex += 1;
           if (state.sceneIndex >= lesson.scene.questions.length) {
             mineCards(lesson);
             advanceStep();
           } else {
+            state.showGloss = false;
             renderLesson();
             playCurrent();
           }
         } else {
-          state.feedback = "Look again, then replay.";
           state.showGloss = true;
+          setFeedback("That picture does not match. Replay the line, then tap again.", "bad");
           renderLesson();
         }
       };
     });
   } else if (step === "pattern") {
     const item = lesson.pattern.items[Math.min(state.patternHeard, lesson.pattern.items.length - 1)];
+    const heardEnough = state.patternHeard >= 2;
     lessonChrome(`
       <h2>Pattern notice</h2>
       <p class="te big-te">${lesson.pattern.frame}</p>
-      <p class="roman">${lesson.pattern.roman}</p>
+      ${showRoman() ? `<p class="roman">${lesson.pattern.roman}</p>` : ""}
       <div class="picture">${pic(item.image || lesson.image)}</div>
-      ${lineHtml(item, { gloss: state.patternHeard >= 2 })}
-      ${state.showTip || state.patternHeard >= lesson.pattern.items.length ? `<p>${lesson.pattern.tip}</p>` : `<p class="muted">Hear the frame a few times. The tip comes after.</p>`}
+      ${lineHtml(item, { gloss: state.showGloss })}
+      ${state.showTip || state.patternHeard >= lesson.pattern.items.length ? `<p>${lesson.pattern.tip}</p>` : `<p class="muted">Hear the frame a few times. The tip comes after. English stays hidden until you ask.</p>`}
       <div class="row">
         <button class="btn" id="replay">Replay</button>
-        <button class="btn" id="nextPattern">Next example</button>
+        <button class="btn secondary" id="showGloss">Show English</button>
+        <button class="btn" id="nextPattern">${state.showTip ? "Continue" : "Next example"}</button>
       </div>
+      ${feedbackHtml()}
     `);
     document.getElementById("replay").onclick = () => playCurrent();
+    document.getElementById("showGloss").onclick = () => {
+      state.showGloss = true;
+      setFeedback("English is a backup. Keep listening to the frame.");
+      renderLesson();
+    };
     document.getElementById("nextPattern").onclick = () => {
+      state.attempted = true;
       state.patternHeard += 1;
+      setFeedback(
+        state.patternHeard >= lesson.pattern.items.length
+          ? "Pattern step finished. Next you will say a line."
+          : "Next example. Listen for the same frame.",
+        "good"
+      );
       if (state.patternHeard >= lesson.pattern.items.length) {
-        state.showTip = true;
+        if (!state.showTip) {
+          state.showTip = true;
+          setFeedback("Pattern tip. Read it, then continue.", "good");
+          renderLesson();
+          return;
+        }
         advanceStep();
       } else {
         renderLesson();
@@ -504,66 +1035,241 @@ function renderLesson() {
       }
     };
   } else if (step === "speak") {
+    const model = lesson.speak.repeats[0];
     lessonChrome(`
       <h2>Say it back</h2>
       <p>${lesson.speak.prompt}</p>
-      ${lineHtml(lesson.speak.repeats[0], { gloss: true })}
+      ${lineHtml(model, { gloss: state.showGloss })}
       <div class="row">
         <button class="btn" id="replay">Play model</button>
         <button class="btn secondary" id="recordBtn">Record</button>
-        <button class="btn secondary" id="playMine" disabled>Play mine</button>
+        <button class="btn secondary" id="playMine" ${state.recorded ? "" : "disabled"}>Play mine</button>
+        <button class="btn secondary" id="showGloss">Show English</button>
       </div>
-      <p class="muted">If the mic is blocked, type what you said. Meaning counts first.</p>
+      <p class="muted">Record, play the model, then play yours. Typing is the fallback if the mic is blocked. The line has to match.</p>
       <div class="row">
         <input id="speakInput" type="text" placeholder="Type Telugu or romanization" />
         <button class="btn" id="checkSpeak">Check</button>
       </div>
-      <p>${state.feedback}</p>
+      ${feedbackHtml()}
     `);
     document.getElementById("replay").onclick = () => playCurrent();
     document.getElementById("recordBtn").onclick = toggleRecord;
     document.getElementById("playMine").onclick = playMine;
+    document.getElementById("showGloss").onclick = () => {
+      state.showGloss = true;
+      renderLesson();
+    };
     document.getElementById("checkSpeak").onclick = () => {
-      const value = document.getElementById("speakInput").value.trim().toLowerCase();
-      const ok = lesson.speak.accept.some((item) => value.includes(item.toLowerCase()) || item.toLowerCase().includes(value));
-      if (ok || value.length > 0) {
-        state.feedback = ok ? "Understood." : "Close enough to continue. Replay the model and try once more if you want.";
+      const value = document.getElementById("speakInput").value;
+      if (!normalizeAnswer(value)) {
+        setFeedback("Say the line, then type what you said so it can be checked.", "bad");
+        renderLesson();
+        return;
+      }
+      if (matchesAccept(value, lesson.speak.accept)) {
+        setFeedback("Understood. Speak step finished.", "good");
         advanceStep();
       } else {
-        state.feedback = "Say or type the line, then check.";
+        setFeedback("That does not match the line yet. Play the model, record again, then type a closer try.", "bad");
         renderLesson();
+        document.getElementById("speakInput").value = value;
       }
     };
   } else if (step === "review") {
-    const cards = lesson.cards;
-    lessonChrome(`
-      <h2>Spaced review</h2>
-      <p>These cards come from the scene you just understood.</p>
-      <ul>${cards.map((card) => `<li>${showScript() ? `<span class="te">${card.te}</span>` : card.roman} — ${card.en}</li>`).join("")}</ul>
-      <button class="btn" id="finishReview">Add cards and continue</button>
-    `);
-    document.getElementById("finishReview").onclick = async () => {
-      mineCards(lesson);
-      await saveProgress();
+    if (!state.reviewQueue.length) {
+      state.reviewQueue = lesson.cards.map((card) => ({ ...card }));
+      state.reviewIndex = 0;
+      state.reviewRevealed = false;
+      state.reviewTried = false;
+    }
+    const card = state.reviewQueue[state.reviewIndex];
+    if (!card) {
       advanceStep();
+      return;
+    }
+    lessonChrome(`
+      <h2>Recall review</h2>
+      <p>Card ${state.reviewIndex + 1} of ${state.reviewQueue.length}. Hear Telugu or look at the picture, then recall. English stays on the back.</p>
+      <div class="picture">${card.front === "picture" && card.image ? pic(card.image) : pic("sounds")}</div>
+      <p class="muted">${card.front === "picture" ? "What is the Telugu for this picture?" : "Listen, then type the Telugu you heard."}</p>
+      <div class="row">
+        <button class="btn" id="replay">Play</button>
+        <button class="btn secondary" id="revealCard">Reveal</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <input id="lessonReviewInput" type="text" placeholder="Type Telugu or romanization" />
+        <button class="btn" id="checkLessonReview">Check</button>
+      </div>
+      ${state.reviewRevealed ? lineHtml(card, { gloss: true }) : `<p class="muted">Try first. Reveal only after an attempt.</p>`}
+      ${feedbackHtml()}
+      ${
+        state.reviewRevealed
+          ? `<div class="row" style="margin-top:12px">
+              <button class="btn secondary" data-rate="1">Again</button>
+              <button class="btn secondary" data-rate="2">Hard</button>
+              <button class="btn" data-rate="3">Good</button>
+              <button class="btn" data-rate="4">Easy</button>
+            </div>`
+          : ""
+      }
+    `);
+    document.getElementById("replay").onclick = () => playCurrent();
+    document.getElementById("revealCard").onclick = () => {
+      if (!state.reviewTried) {
+        setFeedback("Try a recall first, then reveal if you need the back.", "bad");
+        renderLesson();
+        return;
+      }
+      state.reviewRevealed = true;
+      setFeedback("Back of the card. Rate the recall.");
+      renderLesson();
     };
+    document.getElementById("checkLessonReview").onclick = () => {
+      const value = document.getElementById("lessonReviewInput").value;
+      state.reviewTried = true;
+      const ok = matchesAccept(value, [card.te, card.roman]);
+      state.reviewRevealed = true;
+      setFeedback(ok ? "Recalled. Rate the card." : "Not yet. Look at the back, then rate Again or Hard.", ok ? "good" : "bad");
+      renderLesson();
+    };
+    stage.querySelectorAll("[data-rate]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (state.progress.cards[card.id]) {
+          state.progress.cards[card.id] = schedule(state.progress.cards[card.id], Number(btn.dataset.rate));
+          await saveProgress();
+        }
+        state.reviewIndex += 1;
+        state.reviewRevealed = false;
+        state.reviewTried = false;
+        setFeedback("");
+        if (state.reviewIndex >= state.reviewQueue.length) advanceStep();
+        else {
+          renderLesson();
+          playCurrent();
+        }
+      };
+    });
   } else if (step === "story") {
     lessonChrome(`
       <h2>Mini story</h2>
       <p>Listen for meaning. This recycles easier language.</p>
-      ${lesson.story.lines.map((line) => `<div class="panel" style="margin:8px 0">${lineHtml(line, { gloss: true })}</div>`).join("")}
-      ${lesson.cando ? `<div class="banner">Can-do: ${lesson.cando.speakPrompt}</div>` : ""}
+      ${lesson.story.lines
+        .map(
+          (line) =>
+            `<div class="panel" style="margin:8px 0"><div class="picture">${pic(line.image || lesson.image)}</div>${
+              state.showGloss ? lineHtml(line, { gloss: true }) : glossBlock(line)
+            }</div>`
+        )
+        .join("")}
       <div class="row">
         <button class="btn" id="replay">Play story</button>
-        <button class="btn" id="finishLesson">Finish lesson</button>
+        <button class="btn secondary" id="showGloss">Show English</button>
+        <button class="btn" id="triedStory">I followed the story</button>
+        ${lesson.cando ? "" : `<button class="btn" id="finishLesson">Finish lesson</button>`}
+        ${lesson.cando ? `<button class="btn" id="toCando">Start can-do check</button>` : ""}
       </div>
+      ${feedbackHtml()}
     `);
     document.getElementById("replay").onclick = () => playCurrent();
-    document.getElementById("finishLesson").onclick = completeLesson;
+    document.getElementById("showGloss").onclick = () => {
+      state.showGloss = true;
+      setFeedback("English is a backup. Play the story again after you read it.");
+      renderLesson();
+    };
+    document.getElementById("triedStory").onclick = () => {
+      state.attempted = true;
+      state.showGloss = true;
+      setFeedback(
+        lesson.cando ? "Story attempt saved. You can start the unit check." : "Story attempt saved. You can finish the lesson.",
+        "good"
+      );
+      renderLesson();
+    };
+    document.getElementById("finishLesson")?.addEventListener("click", () => {
+      if (!state.attempted && !state.showGloss) {
+        setFeedback("Listen, then tap I followed the story or Show English.", "bad");
+        renderLesson();
+        return;
+      }
+      completeLesson();
+    });
+    document.getElementById("toCando")?.addEventListener("click", () => {
+      if (!state.attempted && !state.showGloss) {
+        setFeedback("Listen to the story first, then start the can-do check.", "bad");
+        renderLesson();
+        return;
+      }
+      advanceStep();
+    });
+  } else if (step === "cando") {
+    const check = lesson.cando;
+    if (state.candoPhase === "listen") {
+      lessonChrome(`
+        <h2>Can-do check</h2>
+        <p>Listen to the clip, then answer. English choices are only for this check.</p>
+        <div class="row">
+          <button class="btn" id="replay">Play check clip</button>
+        </div>
+        <div class="choice-grid" style="margin-top:16px">
+          ${check.listenChoices.map((choice) => `<button class="choice" data-cando="${choice}">${choice}</button>`).join("")}
+        </div>
+        ${feedbackHtml()}
+      `);
+      document.getElementById("replay").onclick = () => playCurrent();
+      stage.querySelectorAll("[data-cando]").forEach((btn) => {
+        btn.onclick = () => {
+          const picked = btn.dataset.cando;
+          if (canDoListenOk(check, picked)) {
+            state.candoPhase = "speak";
+            setFeedback("You understood the clip. Now say the can-do lines.", "good");
+            renderLesson();
+          } else {
+            setFeedback("Not that one. Play the clip again and listen for the meaning.", "bad");
+            renderLesson();
+          }
+        };
+      });
+    } else {
+      lessonChrome(`
+        <h2>Can-do speaking</h2>
+        <p>${check.speakPrompt}</p>
+        <div class="row">
+          <button class="btn" id="replay">Play check clip</button>
+          <button class="btn secondary" id="recordBtn">Record</button>
+          <button class="btn secondary" id="playMine" ${state.recorded ? "" : "disabled"}>Play mine</button>
+        </div>
+        <p class="muted">Record and compare, then type the lines you said. The unit counts as done after this check.</p>
+        <div class="row">
+          <input id="candoInput" type="text" placeholder="Type the lines you said" />
+          <button class="btn" id="checkCando">Check speaking</button>
+        </div>
+        ${feedbackHtml()}
+      `);
+      document.getElementById("replay").onclick = () => playCurrent();
+      document.getElementById("recordBtn").onclick = toggleRecord;
+      document.getElementById("playMine").onclick = playMine;
+      document.getElementById("checkCando").onclick = () => {
+        const value = document.getElementById("candoInput").value;
+        const groups = check.speakAccept || [lesson.speak.accept];
+        if (matchesCanDoSpeak(value, groups)) {
+          setFeedback("Can-do check passed.", "good");
+          completeLesson();
+        } else {
+          setFeedback("Say each required line, then type them so the check can match.", "bad");
+          renderLesson();
+          document.getElementById("candoInput").value = value;
+        }
+      };
+    }
   }
 }
 
 function mineCards(lesson) {
+  if (dueCards().length) {
+    setFeedback("Due reviews are waiting, so no new cards were added.");
+    return;
+  }
   if (state.progress.newCardsDate !== todayStamp()) {
     state.progress.newCardsDate = todayStamp();
     state.progress.newCardsToday = 0;
@@ -577,19 +1283,30 @@ function mineCards(lesson) {
 }
 
 function advanceStep() {
-  state.feedback = "";
+  setFeedback("");
   state.showGloss = false;
+  state.attempted = false;
   state.stepIndex += 1;
-  if (state.stepIndex >= STEPS.length) {
+  if (state.stepIndex >= lessonSteps(state.lesson).length) {
     completeLesson();
     return;
+  }
+  if (currentStep() === "review") {
+    state.reviewQueue = state.lesson.cards.map((card) => ({ ...card }));
+    state.reviewIndex = 0;
+    state.reviewRevealed = false;
+    state.reviewTried = false;
   }
   renderLesson();
   playCurrent();
 }
 
 async function completeLesson() {
-  const id = state.lesson.id;
+  const lesson = state.lesson;
+  const id = lesson.id;
+  if (lesson.cando && !state.progress.canDoPassed.includes(lesson.unitId)) {
+    state.progress.canDoPassed.push(lesson.unitId);
+  }
   if (!state.progress.completedLessons.includes(id)) state.progress.completedLessons.push(id);
   const today = todayStamp();
   if (state.progress.lastSessionDate !== today) {
@@ -597,9 +1314,19 @@ async function completeLesson() {
     state.progress.streak = state.progress.lastSessionDate === yesterday ? state.progress.streak + 1 : 1;
     state.progress.lastSessionDate = today;
   }
+  const milestone = LANGUAGE_AGES.find((age) => age.afterLesson === id);
+  const newAge = Boolean(milestone && !state.progress.certificates.includes(milestone.id));
+  if (newAge) state.progress.certificates.push(milestone.id);
   await saveProgress();
+  state.certificate = {
+    lessonTitle: lesson.title,
+    age: milestone || currentLanguageAge(),
+    newAge,
+  };
   state.lesson = null;
-  setView("home");
+  state.view = "certificate";
+  document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active"));
+  render();
 }
 
 async function toggleRecord() {
@@ -612,15 +1339,22 @@ async function toggleRecord() {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     state.chunks = [];
+    state.micStream = stream;
     state.recorder = new MediaRecorder(stream);
     state.recorder.ondataavailable = (e) => state.chunks.push(e.data);
     state.recorder.onstop = () => {
-      document.getElementById("playMine").disabled = false;
+      state.micStream?.getTracks().forEach((track) => track.stop());
+      state.micStream = null;
+      state.recorded = true;
+      const playMineBtn = document.getElementById("playMine");
+      if (playMineBtn) playMineBtn.disabled = false;
+      setFeedback("Recording saved. Play the model, then play yours, then type the line.", "good");
+      renderLesson();
     };
     state.recorder.start();
     btn.textContent = "Stop";
   } catch {
-    state.feedback = "Mic unavailable. Type the line instead.";
+    setFeedback("Mic unavailable. Type the line instead.", "bad");
     renderLesson();
   }
 }
@@ -636,7 +1370,9 @@ function render() {
   else if (state.view === "path") renderPath();
   else if (state.view === "review") renderReview();
   else if (state.view === "script") renderScript();
+  else if (state.view === "week0") renderWeek0();
   else if (state.view === "lesson") renderLesson();
+  else if (state.view === "certificate") renderCertificate();
 }
 
 document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -652,10 +1388,14 @@ scriptToggle.addEventListener("change", () => {
   saveProgress();
   render();
 });
+paceSlow.addEventListener("click", () => setPace(true));
+paceNatural.addEventListener("click", () => setPace(false));
 document.addEventListener("keydown", (event) => {
-  if (event.code === "Space" && state.view === "lesson") {
+  const typing = event.target && ["INPUT", "TEXTAREA"].includes(event.target.tagName);
+  if (event.code === "Space" && !typing && (state.view === "lesson" || state.view === "week0")) {
     event.preventDefault();
-    playCurrent();
+    if (state.view === "week0") playWeek0();
+    else playCurrent();
   }
   if (event.code === "Enter" && state.view === "lesson" && currentStep() === "pattern") {
     document.getElementById("nextPattern")?.click();
@@ -669,7 +1409,9 @@ document.addEventListener("keydown", (event) => {
   state.earPack = content.ear;
   state.audioIndex = content.audioIndex || {};
   state.progress = await loadProgress();
+  await saveProgress();
   romanToggle.checked = state.progress.romanization !== false;
   scriptToggle.checked = state.progress.script !== false;
+  setPace(state.progress.audioSlow !== false);
   render();
 })();
