@@ -103,6 +103,27 @@ Spoken Standard Telugu. Each lesson uses the six-step loop in `PEDAGOGY.md`. Car
 - Can-do: buy one item, tell an auto where to go, greet at home
 - Story: a short trip from home to a shop and back
 
+## Unit 5 — Time, health, and help
+
+### Lesson 21. Now, morning, evening
+- Scene: `ఇప్పుడు ఉదయం`, `ఇప్పుడు సాయంత్రం`, `నేను ఇప్పుడు వస్తాను`
+- Speak: `నేను ఇప్పుడు వస్తాను`
+
+### Lesson 22. I am not well
+- Scene: `నాకు బాగోలేదు`, `నాకు మందు కావాలి`, `డాక్టర్ కావాలి`
+- Speak: `నాకు బాగోలేదు`
+
+### Lesson 23. Left, right, here
+- Scene: `ఎడమ వైపు వెళ్ళండి`, `కుడి వైపు వెళ్ళండి`, `ఇక్కడ ఆగండి`
+- Speak: `ఇక్కడ ఆగండి`
+
+### Lesson 24. Wait, call, later
+- Scene: `ఒక నిమిషం ఆగండి`, `ఫోన్ చేయండి`, `నేను తర్వాత వస్తాను`
+- Speak: `నేను తర్వాత వస్తాను`
+
+### Lesson 25. Help and time check
+- Can-do: say you are not well, ask for a doctor, and say you will come later
+
 ## Sound pack (Week 0)
 
 Minimal pairs for ear warmup, reused across lessons:

@@ -47,6 +47,13 @@ window.PICTURES = {
   habits: svg(`<circle cx="60" cy="60" r="34" fill="none" stroke="#0f6e62" stroke-width="6"/><path d="M60 60V38M60 60l18 8" stroke="#c9842a" stroke-width="6"/>`),
   yesterday: svg(`<rect x="26" y="28" width="68" height="68" rx="8" fill="#fff" stroke="#0f6e62" stroke-width="4"/><rect x="26" y="28" width="68" height="16" fill="#0f6e62"/><text x="60" y="74" text-anchor="middle" font-size="22" fill="#0f6e62">-1</text>`),
   tomorrow: svg(`<circle cx="60" cy="60" r="22" fill="#f2d27a"/><path d="M60 22v12M60 86v12M22 60h12M86 60h12" stroke="#c9842a" stroke-width="5"/>`),
+  morning: svg(`<circle cx="60" cy="58" r="18" fill="#f2d27a"/><path d="M60 22v10M60 84v10M24 58h10M86 58h10M34 32l8 8M78 32l-8 8" stroke="#c9842a" stroke-width="5"/><rect x="18" y="92" width="84" height="8" fill="#0f6e62"/>`),
+  evening: svg(`<circle cx="72" cy="48" r="16" fill="#c9842a"/><path d="M20 78c16-18 36-18 52 0" fill="#0f6e62"/><rect x="18" y="88" width="84" height="10" fill="#17352f"/>`),
+  sick: svg(`<circle cx="60" cy="60" r="34" fill="#f2d27a"/><circle cx="48" cy="54" r="4" fill="#1d2a24"/><circle cx="72" cy="54" r="4" fill="#1d2a24"/><path d="M48 78c8-8 16-8 24 0" fill="none" stroke="#1d2a24" stroke-width="4"/><rect x="78" y="22" width="18" height="8" fill="#9b3a2f"/>`),
+  medicine: svg(`<rect x="34" y="28" width="52" height="68" rx="10" fill="#fff" stroke="#0f6e62" stroke-width="4"/><rect x="52" y="44" width="16" height="36" fill="#9b3a2f"/><rect x="42" y="54" width="36" height="16" fill="#9b3a2f"/>`),
+  doctor: svg(`<circle cx="60" cy="36" r="14" fill="#e0b089"/><path d="M34 100c2-28 50-28 52 0" fill="#fff" stroke="#0f6e62" stroke-width="4"/><rect x="54" y="62" width="12" height="28" fill="#9b3a2f"/><rect x="46" y="70" width="28" height="12" fill="#9b3a2f"/>`),
+  left: svg(`<path d="M78 60H34l16-16M34 60l16 16" fill="none" stroke="#0f6e62" stroke-width="8"/>`),
+  right: svg(`<path d="M42 60h44L70 44M86 60L70 76" fill="none" stroke="#0f6e62" stroke-width="8"/>`),
   fallback: svg(`<rect x="24" y="24" width="72" height="72" rx="12" fill="#efe4cf" stroke="#0f6e62" stroke-width="4"/>`),
 };
 

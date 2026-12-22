@@ -249,6 +249,7 @@ const lessons = [
       intro: "A table with food. Listen, then tap what you heard.",
       lines: [
         L("ఒకటి, రెండు, మూడు.", "okaTi, renDu, muuDu.", "One, two, three.", "numbers"),
+        L("నాలుగు, ఐదు.", "naalugu, aidu.", "Four, five.", "numbers"),
         L("నాకు నీళ్ళు కావాలి.", "naaku niillu kaavaali.", "I want water.", "water"),
         L("నాకు అన్నం కావాలి.", "naaku annam kaavaali.", "I want rice.", "rice"),
         L("నాకు కాఫీ కావాలి.", "naaku kaafii kaavaali.", "I want coffee.", "coffee"),
@@ -256,6 +257,7 @@ const lessons = [
       questions: [
         { say: "నాకు నీళ్ళు కావాలి.", answer: "water", choices: ["water", "rice", "coffee"] },
         { say: "నాకు కాఫీ కావాలి.", answer: "coffee", choices: ["rice", "coffee", "shirt"] },
+        { say: "నాలుగు, ఐదు.", answer: "numbers", choices: ["numbers", "water", "rice"] },
       ],
     },
     pattern: {
@@ -275,6 +277,7 @@ const lessons = [
     },
     cards: [
       { id: "c-okaTi", front: "audio", ...L("ఒకటి", "okaTi", "one") },
+      { id: "c-aidu", front: "audio", ...L("ఐదు", "aidu", "five") },
       { id: "c-annam", front: "picture", ...L("అన్నం", "annam", "rice", "rice") },
       { id: "c-kaafii", front: "picture", ...L("కాఫీ", "kaafii", "coffee", "coffee") },
       { id: "c-kaavaali", front: "audio", ...L("నాకు నీళ్ళు కావాలి", "naaku niillu kaavaali", "I want water") },
@@ -1080,7 +1083,347 @@ const lessons = [
       ],
     },
   }),
+  lesson({
+    id: "l21",
+    unitId: "u5",
+    title: "Now, morning, evening",
+    goal: "Say when something happens: now, morning, or evening.",
+    image: "morning",
+    ear: {
+      contrast: "short-long-vowel",
+      prompt: "Same or different?",
+      trials: [
+        { a: "ఇప్పుడు", b: "ఇప్పుడు", same: true, hint: "ippuDu" },
+        { a: "కల", b: "కాలు", same: false, hint: "kala / kaalu" },
+      ],
+    },
+    scene: {
+      intro: "A day moving from morning to evening.",
+      lines: [
+        L("ఇప్పుడు ఉదయం.", "ippuDu udayam.", "It is morning now.", "morning"),
+        L("ఇప్పుడు సాయంత్రం.", "ippuDu saayantram.", "It is evening now.", "evening"),
+        L("నేను ఇప్పుడు వస్తాను.", "neenu ippuDu vastaanu.", "I will come now.", "come"),
+        L("ఎప్పుడు వస్తారు?", "eppuDu vastaaru?", "When will you come?", "wait"),
+      ],
+      questions: [
+        { say: "ఇప్పుడు ఉదయం.", answer: "morning", choices: ["morning", "evening", "shop"] },
+        { say: "ఇప్పుడు సాయంత్రం.", answer: "evening", choices: ["evening", "morning", "bus"] },
+        { say: "నేను ఇప్పుడు వస్తాను.", answer: "come", choices: ["come", "sit", "rice"] },
+      ],
+    },
+    pattern: {
+      frame: "ఇప్పుడు ___",
+      roman: "ippuDu ___",
+      tip: "ఇప్పుడు = now. ఉదయం = morning. సాయంత్రం = evening.",
+      items: [
+        L("ఇప్పుడు ఉదయం.", "ippuDu udayam.", "It is morning now.", "morning"),
+        L("ఇప్పుడు సాయంత్రం.", "ippuDu saayantram.", "It is evening now.", "evening"),
+        L("నేను ఇప్పుడు వస్తాను.", "neenu ippuDu vastaanu.", "I will come now.", "come"),
+      ],
+    },
+    speak: {
+      repeats: [L("నేను ఇప్పుడు వస్తాను.", "neenu ippuDu vastaanu.", "I will come now.")],
+      prompt: "Say that you will come now.",
+      accept: ["neenu ippuDu vastaanu", "nenu ippudu vastanu", "నేను ఇప్పుడు వస్తాను"],
+    },
+    cards: [
+      { id: "c-ippuDu", front: "audio", ...L("ఇప్పుడు", "ippuDu", "now") },
+      { id: "c-udayam", front: "picture", ...L("ఉదయం", "udayam", "morning", "morning") },
+      { id: "c-saayantram", front: "picture", ...L("సాయంత్రం", "saayantram", "evening", "evening") },
+    ],
+    story: {
+      lines: [
+        L("నమస్కారం.", "namaskaaram.", "Hello.", "greet"),
+        L("ఇప్పుడు ఉదయం.", "ippuDu udayam.", "It is morning now.", "morning"),
+        L("నేను ఇప్పుడు వస్తాను.", "neenu ippuDu vastaanu.", "I will come now.", "come"),
+        L("సాయంత్రం కలుద్దాం.", "saayantram kaluddaam.", "Let's meet in the evening.", "evening"),
+      ],
+    },
+  }),
+  lesson({
+    id: "l22",
+    unitId: "u5",
+    title: "I am not well",
+    goal: "Say you are not well and ask for a doctor or medicine.",
+    image: "sick",
+    ear: {
+      contrast: "dental-retroflex",
+      prompt: "Same or different?",
+      trials: [{ a: "పాత", b: "పాట", same: false, hint: "paata / paaTa" }],
+    },
+    scene: {
+      intro: "Someone does not feel well.",
+      lines: [
+        L("నాకు బాగోలేదు.", "naaku baagoleedu.", "I am not well.", "sick"),
+        L("నాకు తలనొప్పి.", "naaku talanoppi.", "I have a headache.", "sick"),
+        L("నాకు మందు కావాలి.", "naaku mandu kaavaali.", "I need medicine.", "medicine"),
+        L("డాక్టర్ కావాలి.", "DaakTar kaavaali.", "I need a doctor.", "doctor"),
+      ],
+      questions: [
+        { say: "నాకు బాగోలేదు.", answer: "sick", choices: ["sick", "well", "coffee"] },
+        { say: "నాకు మందు కావాలి.", answer: "medicine", choices: ["medicine", "rice", "song"] },
+        { say: "డాక్టర్ కావాలి.", answer: "doctor", choices: ["doctor", "mother", "bus"] },
+      ],
+    },
+    pattern: {
+      frame: "నాకు ___ కావాలి",
+      roman: "naaku ___ kaavaali",
+      tip: "The same want-frame works for medicine and a doctor.",
+      items: [
+        L("నాకు మందు కావాలి.", "naaku mandu kaavaali.", "I need medicine.", "medicine"),
+        L("డాక్టర్ కావాలి.", "DaakTar kaavaali.", "I need a doctor.", "doctor"),
+        L("నాకు నీళ్ళు కావాలి.", "naaku niillu kaavaali.", "I want water.", "water"),
+      ],
+    },
+    speak: {
+      repeats: [L("నాకు బాగోలేదు.", "naaku baagoleedu.", "I am not well.")],
+      prompt: "Say that you are not well.",
+      accept: ["naaku baagoleedu", "naku bagoledu", "నాకు బాగోలేదు"],
+    },
+    cards: [
+      { id: "c-baagoleedu", front: "audio", ...L("బాగోలేదు", "baagoleedu", "not well") },
+      { id: "c-mandu", front: "picture", ...L("మందు", "mandu", "medicine", "medicine") },
+      { id: "c-daakTar", front: "picture", ...L("డాక్టర్", "DaakTar", "doctor", "doctor") },
+    ],
+    story: {
+      lines: [
+        L("ఎలా ఉన్నారు?", "elaa unnaaru?", "How are you?", "greet"),
+        L("నాకు బాగోలేదు.", "naaku baagoleedu.", "I am not well.", "sick"),
+        L("నాకు మందు కావాలి.", "naaku mandu kaavaali.", "I need medicine.", "medicine"),
+        L("డాక్టర్ కావాలి.", "DaakTar kaavaali.", "I need a doctor.", "doctor"),
+      ],
+    },
+  }),
+  lesson({
+    id: "l23",
+    unitId: "u5",
+    title: "Left, right, here",
+    goal: "Follow simple directions: left, right, here, and there.",
+    image: "places",
+    ear: {
+      contrast: "short-long-vowel",
+      prompt: "Same or different?",
+      trials: [{ a: "పులి", b: "పూలు", same: false, hint: "puli / puulu" }],
+    },
+    scene: {
+      intro: "An auto driver asks where to go.",
+      lines: [
+        L("ఎడమ వైపు వెళ్ళండి.", "eDama vaipu veLLanDi.", "Please go left.", "left"),
+        L("కుడి వైపు వెళ్ళండి.", "kuDi vaipu veLLanDi.", "Please go right.", "right"),
+        L("ఇక్కడ ఆగండి.", "ikkaDa aaganDi.", "Please stop here.", "places"),
+        L("అక్కడ ఉంది.", "akkaDa undi.", "It is there.", "shop"),
+      ],
+      questions: [
+        { say: "ఎడమ వైపు వెళ్ళండి.", answer: "left", choices: ["left", "right", "shop"] },
+        { say: "కుడి వైపు వెళ్ళండి.", answer: "right", choices: ["right", "left", "bus"] },
+        { say: "ఇక్కడ ఆగండి.", answer: "places", choices: ["places", "home", "song"] },
+      ],
+    },
+    pattern: {
+      frame: "___ వైపు వెళ్ళండి",
+      roman: "___ vaipu veLLanDi",
+      tip: "ఎడమ = left. కుడి = right. ఇక్కడ = here. అక్కడ = there.",
+      items: [
+        L("ఎడమ వైపు వెళ్ళండి.", "eDama vaipu veLLanDi.", "Please go left.", "left"),
+        L("కుడి వైపు వెళ్ళండి.", "kuDi vaipu veLLanDi.", "Please go right.", "right"),
+        L("ఇక్కడ ఆగండి.", "ikkaDa aaganDi.", "Please stop here.", "places"),
+      ],
+    },
+    speak: {
+      repeats: [L("ఇక్కడ ఆగండి.", "ikkaDa aaganDi.", "Please stop here.")],
+      prompt: "Ask the driver to stop here.",
+      accept: ["ikkaDa aaganDi", "ikkada agandi", "ఇక్కడ ఆగండి"],
+    },
+    cards: [
+      { id: "c-eDama", front: "picture", ...L("ఎడమ", "eDama", "left", "left") },
+      { id: "c-kuDi", front: "picture", ...L("కుడి", "kuDi", "right", "right") },
+      { id: "c-ikkaDa", front: "audio", ...L("ఇక్కడ", "ikkaDa", "here") },
+    ],
+    story: {
+      lines: [
+        L("ఆటోలో ఇంటికి వెళ్తాను.", "aaTolo inTiki veLtaanu.", "I go home by auto.", "auto"),
+        L("ఎడమ వైపు వెళ్ళండి.", "eDama vaipu veLLanDi.", "Please go left.", "left"),
+        L("కుడి వైపు వెళ్ళండి.", "kuDi vaipu veLLanDi.", "Please go right.", "right"),
+        L("ఇక్కడ ఆగండి.", "ikkaDa aaganDi.", "Please stop here.", "home"),
+      ],
+    },
+  }),
+  lesson({
+    id: "l24",
+    unitId: "u5",
+    title: "Wait, call, later",
+    goal: "Ask someone to wait, call, or come later.",
+    image: "phone",
+    ear: {
+      contrast: "dental-retroflex",
+      prompt: "Same or different?",
+      trials: [{ a: "పాత", b: "పాట", same: false, hint: "paata / paaTa" }],
+    },
+    scene: {
+      intro: "A short phone plan.",
+      lines: [
+        L("ఒక నిమిషం ఆగండి.", "oka nimisham aaganDi.", "Please wait a minute.", "wait"),
+        L("ఫోన్ చేయండి.", "phon ceeyanDi.", "Please call.", "phone"),
+        L("నేను తర్వాత వస్తాను.", "neenu tarvaata vastaanu.", "I will come later.", "come"),
+        L("రేపు ఫోన్ చేయండి.", "reepu phon ceeyanDi.", "Please call tomorrow.", "phone"),
+      ],
+      questions: [
+        { say: "ఒక నిమిషం ఆగండి.", answer: "wait", choices: ["wait", "come", "rice"] },
+        { say: "ఫోన్ చేయండి.", answer: "phone", choices: ["phone", "shop", "song"] },
+        { say: "నేను తర్వాత వస్తాను.", answer: "come", choices: ["come", "sit", "bus"] },
+      ],
+    },
+    pattern: {
+      frame: "___ చేయండి / తర్వాత ___",
+      roman: "___ ceeyanDi / tarvaata ___",
+      tip: "తర్వాత = later. ఫోన్ చేయండి = please call.",
+      items: [
+        L("ఫోన్ చేయండి.", "phon ceeyanDi.", "Please call.", "phone"),
+        L("నేను తర్వాత వస్తాను.", "neenu tarvaata vastaanu.", "I will come later.", "come"),
+        L("ఒక నిమిషం ఆగండి.", "oka nimisham aaganDi.", "Please wait a minute.", "wait"),
+      ],
+    },
+    speak: {
+      repeats: [L("నేను తర్వాత వస్తాను.", "neenu tarvaata vastaanu.", "I will come later.")],
+      prompt: "Say that you will come later.",
+      accept: ["neenu tarvaata vastaanu", "nenu tarvata vastanu", "నేను తర్వాత వస్తాను"],
+    },
+    cards: [
+      { id: "c-tarvaata", front: "audio", ...L("తర్వాత", "tarvaata", "later") },
+      { id: "c-phon", front: "picture", ...L("ఫోన్ చేయండి", "phon ceeyanDi", "please call", "phone") },
+    ],
+    story: {
+      lines: [
+        L("నమస్కారం.", "namaskaaram.", "Hello.", "greet"),
+        L("ఒక నిమిషం ఆగండి.", "oka nimisham aaganDi.", "Please wait a minute.", "wait"),
+        L("నేను తర్వాత వస్తాను.", "neenu tarvaata vastaanu.", "I will come later.", "come"),
+        L("రేపు ఫోన్ చేయండి.", "reepu phon ceeyanDi.", "Please call tomorrow.", "phone"),
+      ],
+    },
+  }),
+  lesson({
+    id: "l25",
+    unitId: "u5",
+    title: "Help and time check",
+    goal: "Say you are not well, ask for a doctor, and say when you will come.",
+    image: "doctor",
+    checkpoint: true,
+    ear: {
+      contrast: "short-long-vowel",
+      prompt: "Same or different?",
+      trials: [
+        { a: "కల", b: "కాలు", same: false, hint: "kala / kaalu" },
+        { a: "పాత", b: "పాట", same: false, hint: "paata / paaTa" },
+      ],
+    },
+    scene: {
+      intro: "A short help scene. Listen, then tap.",
+      lines: [
+        L("నాకు బాగోలేదు.", "naaku baagoleedu.", "I am not well.", "sick"),
+        L("డాక్టర్ కావాలి.", "DaakTar kaavaali.", "I need a doctor.", "doctor"),
+        L("నేను తర్వాత వస్తాను.", "neenu tarvaata vastaanu.", "I will come later.", "come"),
+        L("ఇక్కడ ఆగండి.", "ikkaDa aaganDi.", "Please stop here.", "places"),
+      ],
+      questions: [
+        { say: "నాకు బాగోలేదు.", answer: "sick", choices: ["sick", "well", "shop"] },
+        { say: "డాక్టర్ కావాలి.", answer: "doctor", choices: ["doctor", "coffee", "bus"] },
+        { say: "నేను తర్వాత వస్తాను.", answer: "come", choices: ["come", "rice", "song"] },
+      ],
+    },
+    pattern: {
+      frame: "నాకు ___ . నేను తర్వాత ___",
+      roman: "naaku ___ . neenu tarvaata ___",
+      tip: "Recycle not-well, doctor, and later in one turn.",
+      items: [
+        L("నాకు బాగోలేదు.", "naaku baagoleedu.", "I am not well.", "sick"),
+        L("డాక్టర్ కావాలి.", "DaakTar kaavaali.", "I need a doctor.", "doctor"),
+        L("నేను తర్వాత వస్తాను.", "neenu tarvaata vastaanu.", "I will come later.", "come"),
+      ],
+    },
+    speak: {
+      repeats: [L("నాకు బాగోలేదు. డాక్టర్ కావాలి.", "naaku baagoleedu. DaakTar kaavaali.", "I am not well. I need a doctor.")],
+      prompt: "Say you are not well and that you need a doctor.",
+      accept: ["naaku baagoleedu", "DaakTar kaavaali", "నాకు బాగోలేదు", "డాక్టర్ కావాలి"],
+    },
+    cards: [
+      { id: "c-help-later", front: "audio", ...L("నేను తర్వాత వస్తాను", "neenu tarvaata vastaanu", "I will come later") },
+    ],
+    story: {
+      lines: [
+        L("ఎలా ఉన్నారు?", "elaa unnaaru?", "How are you?", "greet"),
+        L("నాకు బాగోలేదు. డాక్టర్ కావాలి.", "naaku baagoleedu. DaakTar kaavaali.", "I am not well. I need a doctor.", "doctor"),
+        L("ఇక్కడ ఆగండి.", "ikkaDa aaganDi.", "Please stop here.", "places"),
+        L("నేను తర్వాత వస్తాను.", "neenu tarvaata vastaanu.", "I will come later.", "come"),
+      ],
+    },
+    cando: {
+      listen: "నాకు బాగోలేదు. డాక్టర్ కావాలి. నేను తర్వాత వస్తాను.",
+      listenAnswer: "doctor",
+      listenChoices: ["not well, needs a doctor, will come later", "buying coffee at a shop", "counting to five"],
+      speakPrompt: "Say you are not well, ask for a doctor, and say you will come later.",
+      speakAccept: [
+        ["naaku baagoleedu", "naku bagoledu", "నాకు బాగోలేదు"],
+        ["DaakTar kaavaali", "doctor kavali", "డాక్టర్ కావాలి"],
+        ["tarvaata vastaanu", "tarvata vastanu", "తర్వాత వస్తాను", "నేను తర్వాత వస్తాను"],
+      ],
+    },
+  }),
 ];
+
+const FOLLOW_UPS = {
+  l01: { ask: L("ఇది ఏమిటి?", "idi eemiTi?", "What is this?", "water"), prompt: "Answer: this is water.", accept: ["idi niillu", "idi nillu", "ఇది నీళ్ళు", "ఇది నీళ్లు"] },
+  l02: { ask: L("అది ఏమిటి?", "adi eemiTi?", "What is that?", "song"), prompt: "Answer: that is a song.", accept: ["adi paaTa", "adi paaṭa", "అది పాట"] },
+  l03: { ask: L("ఎలా ఉన్నారు?", "elaa unnaaru?", "How are you?", "greet"), prompt: "Answer that you are well.", accept: ["baagunnaanu", "bagunnanu", "బాగున్నాను"] },
+  l04: { ask: L("అర్థం అయిందా?", "artham ayindaa?", "Did you understand?", "confused"), prompt: "Say that you did not understand.", accept: ["artham kaaledu", "ardham kaaledu", "అర్థం కాలేదు"] },
+  l05: { ask: L("ఏం కావాలి?", "eem kaavaali?", "What do you want?", "water"), prompt: "Say that you want water.", accept: ["naaku niillu kaavaali", "naku nillu kavali", "నాకు నీళ్ళు కావాలి"] },
+  l06: { ask: L("ఏం చేయాలి?", "eem ceeyaali?", "What should I do?", "sit"), prompt: "Ask them to please sit.", accept: ["kuurconDi", "kurchondi", "కూర్చోండి"] },
+  l07: { ask: L("ఏం కావాలి?", "eem kaavaali?", "What do you want?", "water"), prompt: "Greet, then ask for water.", accept: ["naaku niillu kaavaali", "naku nillu kavali", "నాకు నీళ్ళు కావాలి"] },
+  l08: { ask: L("ఇది ఎవరు?", "idi evaru?", "Who is this?", "mother"), prompt: "Answer: this is my mother.", accept: ["idi maa amma", "idi ma amma", "ఇది మా అమ్మ"] },
+  l09: { ask: L("టీ కావాలా?", "Tii kaavaalaa?", "Do you want tea?", "tea"), prompt: "Say that you do not want tea.", accept: ["Tii vaddu", "tea vaddu", "టీ వద్దు", "నాకు టీ వద్దు"] },
+  l10: { ask: L("బస్సు ఉందా?", "bassu undaa?", "Is there a bus?", "bus"), prompt: "Say that there is no bus.", accept: ["bassu leedu", "bus ledu", "బస్సు లేదు"] },
+  l11: { ask: L("ఇది ఏమిటి?", "idi eemiTi?", "What is this?", "coffee"), prompt: "Answer: this is coffee.", accept: ["idi kaafii", "idi coffee", "ఇది కాఫీ"] },
+  l12: { ask: L("కాఫీ ఉందా?", "kaafii undaa?", "Is there coffee?", "coffee"), prompt: "Say that there is no coffee.", accept: ["kaafii leedu", "coffee ledu", "కాఫీ లేదు"] },
+  l13: { ask: L("మీరు ఎక్కడికి వెళ్తున్నారు?", "meeru ekkaDiki veLtunnaaru?", "Where are you going?", "home"), prompt: "Say that you are going home.", accept: ["neenu inTiki veLtaanu", "nenu intiki veltanu", "నేను ఇంటికి వెళ్తాను"] },
+  l14: { ask: L("మీరు ఎక్కడికి వెళ్తున్నారు?", "meeru ekkaDiki veLtunnaaru?", "Where are you going?", "home"), prompt: "Say that you are going home.", accept: ["neenu inTiki veLtaanu", "nenu intiki veltanu", "నేను ఇంటికి వెళ్తాను"] },
+  l15: { ask: L("ఏం తాగుతారు?", "eem taagutaaru?", "What do you drink?", "coffee"), prompt: "Say that you drink coffee.", accept: ["neenu kaafii taagutaanu", "nenu coffee tagutanu", "నేను కాఫీ తాగుతాను"] },
+  l16: { ask: L("మీరు ఎక్కడికి వెళ్తున్నారు?", "meeru ekkaDiki veLtunnaaru?", "Where are you going?", "office"), prompt: "Say that you are going to the office.", accept: ["neenu aafiisuki veLtaanu", "nenu office ki veltanu", "నేను ఆఫీసుకి వెళ్తాను"] },
+  l17: { ask: L("ఏం తిన్నారు?", "eem tinnaaru?", "What did you eat?", "rice"), prompt: "Say that you ate a meal.", accept: ["neenu annam tinnaanu", "nenu annam tinnanau", "నేను అన్నం తిన్నాను"] },
+  l18: { ask: L("రేపు ఏం చేస్తారు?", "reepu eem ceestaaru?", "What will you do tomorrow?", "come"), prompt: "Say that you will come tomorrow.", accept: ["reepu neenu vastaanu", "repu nenu vastanu", "రేపు నేను వస్తాను"] },
+  l19: { ask: L("మనం వెళ్దామా?", "manam veLdaamaa?", "Shall we go?", "we"), prompt: "Invite the other person: let's go.", accept: ["manam veLdaam", "manam veldam", "మనం వెళ్దాం"] },
+  l20: { ask: L("ఏం కావాలి?", "eem kaavaali?", "What do you want?", "shop"), prompt: "Ask them to give this.", accept: ["idi ivvanDi", "idi ivvandi", "ఇది ఇవ్వండి"] },
+  l21: { ask: L("ఎప్పుడు వస్తారు?", "eppuDu vastaaru?", "When will you come?", "come"), prompt: "Say that you will come now.", accept: ["neenu ippuDu vastaanu", "nenu ippudu vastanu", "నేను ఇప్పుడు వస్తాను"] },
+  l22: { ask: L("ఏం కావాలి?", "eem kaavaali?", "What do you need?", "doctor"), prompt: "Say that you need a doctor.", accept: ["DaakTar kaavaali", "doctor kavali", "డాక్టర్ కావాలి"] },
+  l23: { ask: L("ఎక్కడ ఆగాలి?", "ekkaDa aagaali?", "Where should I stop?", "places"), prompt: "Ask them to stop here.", accept: ["ikkaDa aaganDi", "ikkada agandi", "ఇక్కడ ఆగండి"] },
+  l24: { ask: L("ఎప్పుడు వస్తారు?", "eppuDu vastaaru?", "When will you come?", "come"), prompt: "Say that you will come later.", accept: ["neenu tarvaata vastaanu", "nenu tarvata vastanu", "నేను తర్వాత వస్తాను"] },
+  l25: { ask: L("ఎప్పుడు వస్తారు?", "eppuDu vastaaru?", "When will you come?", "come"), prompt: "Say that you will come later.", accept: ["neenu tarvaata vastaanu", "nenu tarvata vastanu", "నేను తర్వాత వస్తాను"] },
+};
+
+const PICTURE_POOL = ["water", "rice", "coffee", "tea", "shirt", "song", "temple", "hello", "well", "yes", "no", "confused", "wait", "come", "sit", "mother", "father", "brother", "sister", "want", "seat", "bus", "home", "office", "go", "we", "shop", "auto", "numbers", "greet", "slow", "talk", "morning", "evening", "sick", "medicine", "doctor", "left", "right", "places", "phone"];
+
+function addSceneQuestion(item, line) {
+  if (!line?.image || item.scene.questions.some((q) => q.say === line.te)) return false;
+  const distractors = PICTURE_POOL.filter((key) => key !== line.image).slice(0, 2);
+  item.scene.questions.push({ say: line.te, answer: line.image, choices: [line.image, ...distractors] });
+  return true;
+}
+
+function thickenLesson(item) {
+  for (const line of item.scene.lines) {
+    if (item.scene.questions.length >= 3) break;
+    addSceneQuestion(item, line);
+  }
+  const storyTexts = new Set(item.story.lines.map((line) => line.te));
+  const storyPool = [...item.scene.lines, ...item.pattern.items, ...item.speak.repeats];
+  for (const line of storyPool) {
+    if (item.story.lines.length >= 5) break;
+    if (!line?.te || storyTexts.has(line.te)) continue;
+    item.story.lines.push(line);
+    storyTexts.add(line.te);
+  }
+  if (!item.speak.followUp && FOLLOW_UPS[item.id]) item.speak.followUp = FOLLOW_UPS[item.id];
+}
+
+lessons.forEach(thickenLesson);
 
 const course = {
   title: "Telugu for PC",
@@ -1091,6 +1434,7 @@ const course = {
     { id: "u2", title: "People and wants", cando: "Name a family member, ask for something, and say it is not there." },
     { id: "u3", title: "Places and movement", cando: "Say where you are going and ask where someone is going." },
     { id: "u4", title: "Past, plans, and we", cando: "Buy one item, tell an auto where to go, and greet at home." },
+    { id: "u5", title: "Time, health, and help", cando: "Say you are not well, ask for a doctor, and say when you will come." },
   ],
   lessons,
 };

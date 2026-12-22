@@ -1,7 +1,7 @@
 {
   "title": "Week 0 ear pack",
   "reviewStatus": "pending-native-review",
-  "voices": ["shruti", "mohan"],
+  "voices": ["shruti", "mohan", "kiran"],
   "contrasts": [
     {
       "id": "vowel-length",

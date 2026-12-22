@@ -14,7 +14,7 @@ Mark a line `approved` only after both text and recording pass.
 ## How to review in this repo
 
 1. Open `content/course.json` and read each lesson line.
-2. Play the matching clip from `content/audio/` (Shruti and Mohan development voices).
+2. Play the matching clip from `content/audio/` (Shruti, Mohan, and Kiran development voices).
 3. Note any change in this file, then update the lesson text and regenerate audio if needed.
 4. Studio recordings should replace the neural clips before a public release.
 

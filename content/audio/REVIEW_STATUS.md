@@ -1,6 +1,6 @@
 # Audio pack status
 
-This pack uses two Microsoft neural voices (Shruti and Mohan) as development audio.
+This pack uses Microsoft neural voices as development audio: Shruti, Mohan, and a pitched Shruti timbre labeled Kiran. Microsoft currently ships only two Telugu neural voices, so Kiran is a development third voice for ear training.
 
 It is **not** a native recording session. Every line remains `pending-native-review`.
 

@@ -22,6 +22,11 @@
       "id": "u4",
       "title": "Past, plans, and we",
       "cando": "Buy one item, tell an auto where to go, and greet at home."
+    },
+    {
+      "id": "u5",
+      "title": "Time, health, and help",
+      "cando": "Say you are not well, ask for a doctor, and say when you will come."
     }
   ],
   "lessons": [
@@ -102,6 +107,15 @@
               "rice",
               "water"
             ]
+          },
+          {
+            "say": "ఇది కాఫీ.",
+            "answer": "coffee",
+            "choices": [
+              "coffee",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -145,7 +159,22 @@
           "idi nillu",
           "ఇది నీళ్ళు",
           "ఇది నీళ్లు"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఇది ఏమిటి?",
+            "roman": "idi eemiTi?",
+            "en": "What is this?",
+            "image": "water"
+          },
+          "prompt": "Answer: this is water.",
+          "accept": [
+            "idi niillu",
+            "idi nillu",
+            "ఇది నీళ్ళు",
+            "ఇది నీళ్లు"
+          ]
+        }
       },
       "cards": [
         {
@@ -186,6 +215,24 @@
             "roman": "adi kaafii.",
             "en": "That is coffee.",
             "image": "coffee"
+          },
+          {
+            "te": "అది అన్నం.",
+            "roman": "adi annam.",
+            "en": "That is rice.",
+            "image": "rice"
+          },
+          {
+            "te": "ఇది కాఫీ.",
+            "roman": "idi kaafii.",
+            "en": "This is coffee.",
+            "image": "coffee"
+          },
+          {
+            "te": "ఇది అన్నం.",
+            "roman": "idi annam.",
+            "en": "This is rice.",
+            "image": "rice"
           }
         ]
       }
@@ -267,6 +314,15 @@
               "shirt",
               "water"
             ]
+          },
+          {
+            "say": "ఇది గుడి.",
+            "answer": "temple",
+            "choices": [
+              "temple",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -315,7 +371,21 @@
           "idi paaTa",
           "idi paaṭa",
           "ఇది పాట"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "అది ఏమిటి?",
+            "roman": "adi eemiTi?",
+            "en": "What is that?",
+            "image": "song"
+          },
+          "prompt": "Answer: that is a song.",
+          "accept": [
+            "adi paaTa",
+            "adi paaṭa",
+            "అది పాట"
+          ]
+        }
       },
       "cards": [
         {
@@ -355,6 +425,18 @@
             "te": "అది పాట.",
             "roman": "adi paaTa.",
             "en": "That is a song.",
+            "image": "song"
+          },
+          {
+            "te": "ఇది గుడి.",
+            "roman": "idi guDi.",
+            "en": "This is a temple.",
+            "image": "temple"
+          },
+          {
+            "te": "ఇది పాట.",
+            "roman": "idi paaTa.",
+            "en": "This is a song.",
             "image": "song"
           }
         ]
@@ -425,6 +507,15 @@
               "coffee",
               "temple"
             ]
+          },
+          {
+            "say": "ఎలా ఉన్నారు?",
+            "answer": "greet",
+            "choices": [
+              "greet",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -467,7 +558,21 @@
           "baagunnaanu",
           "bagunnanu",
           "బాగున్నాను"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఎలా ఉన్నారు?",
+            "roman": "elaa unnaaru?",
+            "en": "How are you?",
+            "image": "greet"
+          },
+          "prompt": "Answer that you are well.",
+          "accept": [
+            "baagunnaanu",
+            "bagunnanu",
+            "బాగున్నాను"
+          ]
+        }
       },
       "cards": [
         {
@@ -513,6 +618,12 @@
             "te": "బాగున్నాను.",
             "roman": "baagunnaanu.",
             "en": "I am well.",
+            "image": "greet"
+          },
+          {
+            "te": "మీరు బాగున్నారా?",
+            "roman": "meeru baagunnaaraa?",
+            "en": "Are you well?",
             "image": "greet"
           }
         ]
@@ -589,6 +700,15 @@
               "confused",
               "water"
             ]
+          },
+          {
+            "say": "కాదు.",
+            "answer": "no",
+            "choices": [
+              "no",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -625,7 +745,21 @@
           "artham kaaledu",
           "ardham kaaledu",
           "అర్థం కాలేదు"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "అర్థం అయిందా?",
+            "roman": "artham ayindaa?",
+            "en": "Did you understand?",
+            "image": "confused"
+          },
+          "prompt": "Say that you did not understand.",
+          "accept": [
+            "artham kaaledu",
+            "ardham kaaledu",
+            "అర్థం కాలేదు"
+          ]
+        }
       },
       "cards": [
         {
@@ -672,6 +806,18 @@
             "roman": "koncem mellagaa ceppanDi.",
             "en": "Please say it slowly.",
             "image": "slow"
+          },
+          {
+            "te": "అవును.",
+            "roman": "avunu.",
+            "en": "Yes.",
+            "image": "yes"
+          },
+          {
+            "te": "కాదు.",
+            "roman": "kaadu.",
+            "en": "No.",
+            "image": "no"
           }
         ]
       }
@@ -711,6 +857,12 @@
             "image": "numbers"
           },
           {
+            "te": "నాలుగు, ఐదు.",
+            "roman": "naalugu, aidu.",
+            "en": "Four, five.",
+            "image": "numbers"
+          },
+          {
             "te": "నాకు నీళ్ళు కావాలి.",
             "roman": "naaku niillu kaavaali.",
             "en": "I want water.",
@@ -746,6 +898,15 @@
               "rice",
               "coffee",
               "shirt"
+            ]
+          },
+          {
+            "say": "నాలుగు, ఐదు.",
+            "answer": "numbers",
+            "choices": [
+              "numbers",
+              "water",
+              "rice"
             ]
           }
         ]
@@ -789,7 +950,21 @@
           "naaku niillu kaavaali",
           "naku nillu kavali",
           "నాకు నీళ్ళు కావాలి"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఏం కావాలి?",
+            "roman": "eem kaavaali?",
+            "en": "What do you want?",
+            "image": "water"
+          },
+          "prompt": "Say that you want water.",
+          "accept": [
+            "naaku niillu kaavaali",
+            "naku nillu kavali",
+            "నాకు నీళ్ళు కావాలి"
+          ]
+        }
       },
       "cards": [
         {
@@ -798,6 +973,14 @@
           "te": "ఒకటి",
           "roman": "okaTi",
           "en": "one",
+          "image": ""
+        },
+        {
+          "id": "c-aidu",
+          "front": "audio",
+          "te": "ఐదు",
+          "roman": "aidu",
+          "en": "five",
           "image": ""
         },
         {
@@ -844,6 +1027,18 @@
             "roman": "naaku niillu kaavaali.",
             "en": "I want water.",
             "image": "water"
+          },
+          {
+            "te": "ఒకటి, రెండు, మూడు.",
+            "roman": "okaTi, renDu, muuDu.",
+            "en": "One, two, three.",
+            "image": "numbers"
+          },
+          {
+            "te": "నాలుగు, ఐదు.",
+            "roman": "naalugu, aidu.",
+            "en": "Four, five.",
+            "image": "numbers"
           }
         ]
       }
@@ -919,6 +1114,15 @@
               "water",
               "hello"
             ]
+          },
+          {
+            "say": "రండి.",
+            "answer": "come",
+            "choices": [
+              "come",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -961,7 +1165,21 @@
           "koncem wait cheeyandi",
           "koncham wait cheyandi",
           "కొంచెం వెయిట్ చేయండి"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఏం చేయాలి?",
+            "roman": "eem ceeyaali?",
+            "en": "What should I do?",
+            "image": "sit"
+          },
+          "prompt": "Ask them to please sit.",
+          "accept": [
+            "kuurconDi",
+            "kurchondi",
+            "కూర్చోండి"
+          ]
+        }
       },
       "cards": [
         {
@@ -1008,6 +1226,18 @@
             "roman": "naaku kaafii kaavaali.",
             "en": "I want coffee.",
             "image": "coffee"
+          },
+          {
+            "te": "వెయిట్ చేయండి.",
+            "roman": "wait cheeyanDi.",
+            "en": "Please wait.",
+            "image": "wait"
+          },
+          {
+            "te": "రండి.",
+            "roman": "ranDi.",
+            "en": "Please come.",
+            "image": "come"
           }
         ]
       }
@@ -1078,6 +1308,15 @@
               "sit",
               "rice"
             ]
+          },
+          {
+            "say": "అర్థం కాలేదు. కొంచెం మెల్లగా చెప్పండి.",
+            "answer": "slow",
+            "choices": [
+              "slow",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -1115,7 +1354,21 @@
           "naaku niillu kaavaali",
           "నమస్కారం",
           "నాకు నీళ్ళు కావాలి"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఏం కావాలి?",
+            "roman": "eem kaavaali?",
+            "en": "What do you want?",
+            "image": "water"
+          },
+          "prompt": "Greet, then ask for water.",
+          "accept": [
+            "naaku niillu kaavaali",
+            "naku nillu kavali",
+            "నాకు నీళ్ళు కావాలి"
+          ]
+        }
       },
       "cards": [
         {
@@ -1154,6 +1407,18 @@
             "roman": "naaku niillu kaavaali.",
             "en": "I want water.",
             "image": "water"
+          },
+          {
+            "te": "నమస్కారం.",
+            "roman": "namaskaaram.",
+            "en": "Hello.",
+            "image": "greet"
+          },
+          {
+            "te": "అర్థం కాలేదు. కొంచెం మెల్లగా చెప్పండి.",
+            "roman": "artham kaaledu. koncem mellagaa ceppanDi.",
+            "en": "I did not understand. Please speak slowly.",
+            "image": "slow"
           }
         ]
       },
@@ -1257,6 +1522,15 @@
               "brother",
               "mother"
             ]
+          },
+          {
+            "say": "ఇది మా నాన్న.",
+            "answer": "father",
+            "choices": [
+              "father",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -1299,7 +1573,21 @@
           "idi maa amma",
           "idi ma amma",
           "ఇది మా అమ్మ"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఇది ఎవరు?",
+            "roman": "idi evaru?",
+            "en": "Who is this?",
+            "image": "mother"
+          },
+          "prompt": "Answer: this is my mother.",
+          "accept": [
+            "idi maa amma",
+            "idi ma amma",
+            "ఇది మా అమ్మ"
+          ]
+        }
       },
       "cards": [
         {
@@ -1354,6 +1642,18 @@
             "roman": "maa amma baagunnaaru.",
             "en": "My mother is well.",
             "image": "mother"
+          },
+          {
+            "te": "ఇది మా అక్క.",
+            "roman": "idi maa akka.",
+            "en": "This is my elder sister.",
+            "image": "sister"
+          },
+          {
+            "te": "ఇది మా అన్నయ్య.",
+            "roman": "idi maa annayya.",
+            "en": "This is my elder brother.",
+            "image": "brother"
           }
         ]
       }
@@ -1417,6 +1717,15 @@
               "sit",
               "song"
             ]
+          },
+          {
+            "say": "నాకు కాఫీ కావాలి. టీ వద్దు.",
+            "answer": "coffee",
+            "choices": [
+              "coffee",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -1453,7 +1762,22 @@
           "naaku idi kaavaali",
           "naku idi kavali",
           "నాకు ఇది కావాలి"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "టీ కావాలా?",
+            "roman": "Tii kaavaalaa?",
+            "en": "Do you want tea?",
+            "image": "tea"
+          },
+          "prompt": "Say that you do not want tea.",
+          "accept": [
+            "Tii vaddu",
+            "tea vaddu",
+            "టీ వద్దు",
+            "నాకు టీ వద్దు"
+          ]
+        }
       },
       "cards": [
         {
@@ -1486,6 +1810,24 @@
             "roman": "Tii vaddu.",
             "en": "I do not want tea.",
             "image": "tea"
+          },
+          {
+            "te": "నాకు ఇది కావాలి.",
+            "roman": "naaku idi kaavaali.",
+            "en": "I want this.",
+            "image": "want"
+          },
+          {
+            "te": "నాకు అది వద్దు.",
+            "roman": "naaku adi vaddu.",
+            "en": "I do not want that.",
+            "image": "no"
+          },
+          {
+            "te": "నాకు కాఫీ కావాలి. టీ వద్దు.",
+            "roman": "naaku kaafii kaavaali. Tii vaddu.",
+            "en": "I want coffee. I do not want tea.",
+            "image": "coffee"
           }
         ]
       }
@@ -1549,6 +1891,15 @@
               "song",
               "water"
             ]
+          },
+          {
+            "say": "సీటు ఉందా?",
+            "answer": "seat",
+            "choices": [
+              "seat",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -1585,7 +1936,21 @@
           "siitu undaa",
           "seat undaa",
           "సీటు ఉందా"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "బస్సు ఉందా?",
+            "roman": "bassu undaa?",
+            "en": "Is there a bus?",
+            "image": "bus"
+          },
+          "prompt": "Say that there is no bus.",
+          "accept": [
+            "bassu leedu",
+            "bus ledu",
+            "బస్సు లేదు"
+          ]
+        }
       },
       "cards": [
         {
@@ -1631,6 +1996,12 @@
             "te": "సీటు ఉంది.",
             "roman": "siiTu undi.",
             "en": "There is a seat.",
+            "image": "seat"
+          },
+          {
+            "te": "సీటు ఉందా?",
+            "roman": "siiTu undaa?",
+            "en": "Is there a seat?",
             "image": "seat"
           }
         ]
@@ -1701,6 +2072,15 @@
               "temple",
               "seat"
             ]
+          },
+          {
+            "say": "ఇది ఏమిటి?",
+            "answer": "what",
+            "choices": [
+              "what",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -1737,7 +2117,21 @@
           "idi eemiti",
           "idi emiti",
           "ఇది ఏమిటి"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఇది ఏమిటి?",
+            "roman": "idi eemiTi?",
+            "en": "What is this?",
+            "image": "coffee"
+          },
+          "prompt": "Answer: this is coffee.",
+          "accept": [
+            "idi kaafii",
+            "idi coffee",
+            "ఇది కాఫీ"
+          ]
+        }
       },
       "cards": [
         {
@@ -1776,6 +2170,18 @@
             "roman": "naaku Tii kaavaali.",
             "en": "I want tea.",
             "image": "tea"
+          },
+          {
+            "te": "ఇది కాఫీ.",
+            "roman": "idi kaafii.",
+            "en": "This is coffee.",
+            "image": "coffee"
+          },
+          {
+            "te": "అది ఏమిటి?",
+            "roman": "adi eemiTi?",
+            "en": "What is that?",
+            "image": "what"
           }
         ]
       }
@@ -1846,6 +2252,15 @@
               "seat",
               "water"
             ]
+          },
+          {
+            "say": "నాకు కాఫీ కావాలి.",
+            "answer": "coffee",
+            "choices": [
+              "coffee",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -1882,7 +2297,21 @@
           "naaku kaafii kaavaali",
           "naku coffee kavali",
           "నాకు కాఫీ కావాలి"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "కాఫీ ఉందా?",
+            "roman": "kaafii undaa?",
+            "en": "Is there coffee?",
+            "image": "coffee"
+          },
+          "prompt": "Say that there is no coffee.",
+          "accept": [
+            "kaafii leedu",
+            "coffee ledu",
+            "కాఫీ లేదు"
+          ]
+        }
       },
       "cards": [
         {
@@ -1907,6 +2336,24 @@
             "roman": "kaafii leedu. Tii undi.",
             "en": "There is no coffee. There is tea.",
             "image": "tea"
+          },
+          {
+            "te": "ఇది మా అమ్మ.",
+            "roman": "idi maa amma.",
+            "en": "This is my mother.",
+            "image": "mother"
+          },
+          {
+            "te": "నాకు కాఫీ కావాలి.",
+            "roman": "naaku kaafii kaavaali.",
+            "en": "I want coffee.",
+            "image": "coffee"
+          },
+          {
+            "te": "కాఫీ లేదు.",
+            "roman": "kaafii leedu.",
+            "en": "There is no coffee.",
+            "image": "coffee"
           }
         ]
       },
@@ -1995,6 +2442,15 @@
               "temple",
               "rice"
             ]
+          },
+          {
+            "say": "నేను ఇంట్లో ఉన్నాను.",
+            "answer": "home",
+            "choices": [
+              "home",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -2031,7 +2487,21 @@
           "neenu intiki veltaanu",
           "nenu intiki veltanu",
           "నేను ఇంటికి వెళ్తాను"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "మీరు ఎక్కడికి వెళ్తున్నారు?",
+            "roman": "meeru ekkaDiki veLtunnaaru?",
+            "en": "Where are you going?",
+            "image": "home"
+          },
+          "prompt": "Say that you are going home.",
+          "accept": [
+            "neenu inTiki veLtaanu",
+            "nenu intiki veltanu",
+            "నేను ఇంటికి వెళ్తాను"
+          ]
+        }
       },
       "cards": [
         {
@@ -2072,6 +2542,24 @@
             "roman": "neenu aafiisuki veLtaanu.",
             "en": "I go to the office.",
             "image": "office"
+          },
+          {
+            "te": "నేను ఇంటికి వెళ్తాను.",
+            "roman": "neenu inTiki veLtaanu.",
+            "en": "I go home.",
+            "image": "home"
+          },
+          {
+            "te": "నేను ఆఫీసు నుంచి వస్తాను.",
+            "roman": "neenu aafiisu nunci vastaanu.",
+            "en": "I come from the office.",
+            "image": "office"
+          },
+          {
+            "te": "ఇంటికి వెళ్తాను.",
+            "roman": "inTiki veLtaanu.",
+            "en": "I go home.",
+            "image": "home"
           }
         ]
       }
@@ -2135,6 +2623,15 @@
               "water",
               "mother"
             ]
+          },
+          {
+            "say": "నేను వెళ్తాను.",
+            "answer": "go",
+            "choices": [
+              "go",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -2171,7 +2668,21 @@
           "meeru ekkadiki veltunnaaru",
           "miru ekkadiki veltunnaru",
           "మీరు ఎక్కడికి వెళ్తున్నారు"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "మీరు ఎక్కడికి వెళ్తున్నారు?",
+            "roman": "meeru ekkaDiki veLtunnaaru?",
+            "en": "Where are you going?",
+            "image": "home"
+          },
+          "prompt": "Say that you are going home.",
+          "accept": [
+            "neenu inTiki veLtaanu",
+            "nenu intiki veltanu",
+            "నేను ఇంటికి వెళ్తాను"
+          ]
+        }
       },
       "cards": [
         {
@@ -2210,6 +2721,18 @@
             "roman": "neenu inTiki veLtaanu.",
             "en": "I am going home.",
             "image": "home"
+          },
+          {
+            "te": "నేను వెళ్తాను.",
+            "roman": "neenu veLtaanu.",
+            "en": "I go / I will go.",
+            "image": "go"
+          },
+          {
+            "te": "నేను వస్తాను.",
+            "roman": "neenu vastaanu.",
+            "en": "I come / I will come.",
+            "image": "come"
           }
         ]
       }
@@ -2273,6 +2796,15 @@
               "seat",
               "song"
             ]
+          },
+          {
+            "say": "నేను నీళ్ళు తాగుతాను.",
+            "answer": "water",
+            "choices": [
+              "water",
+              "rice",
+              "coffee"
+            ]
           }
         ]
       },
@@ -2309,7 +2841,21 @@
           "neenu kaafii taagutaanu",
           "nenu coffee tagutanu",
           "నేను కాఫీ తాగుతాను"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఏం తాగుతారు?",
+            "roman": "eem taagutaaru?",
+            "en": "What do you drink?",
+            "image": "coffee"
+          },
+          "prompt": "Say that you drink coffee.",
+          "accept": [
+            "neenu kaafii taagutaanu",
+            "nenu coffee tagutanu",
+            "నేను కాఫీ తాగుతాను"
+          ]
+        }
       },
       "cards": [
         {
@@ -2342,6 +2888,24 @@
             "roman": "neenu kaafii taagutaanu.",
             "en": "I drink coffee.",
             "image": "coffee"
+          },
+          {
+            "te": "నేను అన్నం తింటాను.",
+            "roman": "neenu annam tinTaanu.",
+            "en": "I eat rice / a meal.",
+            "image": "rice"
+          },
+          {
+            "te": "నేను నీళ్ళు తాగుతాను.",
+            "roman": "neenu niillu taagutaanu.",
+            "en": "I drink water.",
+            "image": "water"
+          },
+          {
+            "te": "నేను టీ తాగుతాను.",
+            "roman": "neenu Tii taagutaanu.",
+            "en": "I drink tea.",
+            "image": "tea"
           }
         ]
       }
@@ -2397,6 +2961,24 @@
               "song",
               "rice"
             ]
+          },
+          {
+            "say": "నేను ఇంటి నుంచి ఆఫీసుకి వెళ్తాను.",
+            "answer": "office",
+            "choices": [
+              "office",
+              "water",
+              "rice"
+            ]
+          },
+          {
+            "say": "మీరు ఎక్కడికి వెళ్తున్నారు?",
+            "answer": "go",
+            "choices": [
+              "go",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -2427,7 +3009,21 @@
           "neenu aafiisuki veltaanu",
           "nenu office ki veltanu",
           "నేను ఆఫీసుకి వెళ్తాను"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "మీరు ఎక్కడికి వెళ్తున్నారు?",
+            "roman": "meeru ekkaDiki veLtunnaaru?",
+            "en": "Where are you going?",
+            "image": "office"
+          },
+          "prompt": "Say that you are going to the office.",
+          "accept": [
+            "neenu aafiisuki veLtaanu",
+            "nenu office ki veltanu",
+            "నేను ఆఫీసుకి వెళ్తాను"
+          ]
+        }
       },
       "cards": [
         {
@@ -2451,6 +3047,24 @@
             "te": "నేను ఆఫీసుకి వెళ్తాను.",
             "roman": "neenu aafiisuki veLtaanu.",
             "en": "I go to the office.",
+            "image": "office"
+          },
+          {
+            "te": "నేను ఇంటి నుంచి ఆఫీసుకి వెళ్తాను.",
+            "roman": "neenu inTi nunci aafiisuki veLtaanu.",
+            "en": "I go from home to the office.",
+            "image": "office"
+          },
+          {
+            "te": "మీరు ఎక్కడికి వెళ్తున్నారు?",
+            "roman": "meeru ekkaDiki veLtunnaaru?",
+            "en": "Where are you going?",
+            "image": "go"
+          },
+          {
+            "te": "ఇంటి నుంచి ఆఫీసుకి.",
+            "roman": "inTi nunci aafiisuki.",
+            "en": "From home to the office.",
             "image": "office"
           }
         ]
@@ -2538,6 +3152,15 @@
               "sit",
               "water"
             ]
+          },
+          {
+            "say": "నేను ఇంటికి వెళ్ళాను.",
+            "answer": "home",
+            "choices": [
+              "home",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -2574,7 +3197,21 @@
           "ninna neenu vaccaanu",
           "ninna nenu vacchanu",
           "నిన్న నేను వచ్చాను"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఏం తిన్నారు?",
+            "roman": "eem tinnaaru?",
+            "en": "What did you eat?",
+            "image": "rice"
+          },
+          "prompt": "Say that you ate a meal.",
+          "accept": [
+            "neenu annam tinnaanu",
+            "nenu annam tinnanau",
+            "నేను అన్నం తిన్నాను"
+          ]
+        }
       },
       "cards": [
         {
@@ -2606,6 +3243,24 @@
             "te": "నేను అన్నం తిన్నాను.",
             "roman": "neenu annam tinnaanu.",
             "en": "I ate a meal.",
+            "image": "rice"
+          },
+          {
+            "te": "నిన్న నేను వచ్చాను.",
+            "roman": "ninna neenu vaccaanu.",
+            "en": "Yesterday I came.",
+            "image": "come"
+          },
+          {
+            "te": "నేను ఇంటికి వెళ్ళాను.",
+            "roman": "neenu inTiki veLLaanu.",
+            "en": "I went home.",
+            "image": "home"
+          },
+          {
+            "te": "నిన్న నేను తిన్నాను.",
+            "roman": "ninna neenu tinnaanu.",
+            "en": "Yesterday I ate.",
             "image": "rice"
           }
         ]
@@ -2661,6 +3316,24 @@
               "rice",
               "temple"
             ]
+          },
+          {
+            "say": "రేపు కలుద్దాం.",
+            "answer": "greet",
+            "choices": [
+              "greet",
+              "water",
+              "rice"
+            ]
+          },
+          {
+            "say": "రేపు నేను ఆఫీసుకి వెళ్తాను.",
+            "answer": "office",
+            "choices": [
+              "office",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -2697,7 +3370,21 @@
           "reepu neenu vastaanu",
           "repu nenu vastanu",
           "రేపు నేను వస్తాను"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "రేపు ఏం చేస్తారు?",
+            "roman": "reepu eem ceestaaru?",
+            "en": "What will you do tomorrow?",
+            "image": "come"
+          },
+          "prompt": "Say that you will come tomorrow.",
+          "accept": [
+            "reepu neenu vastaanu",
+            "repu nenu vastanu",
+            "రేపు నేను వస్తాను"
+          ]
+        }
       },
       "cards": [
         {
@@ -2730,6 +3417,24 @@
             "roman": "reepu kuuDaa vastaanu.",
             "en": "I will come tomorrow too.",
             "image": "come"
+          },
+          {
+            "te": "రేపు నేను వస్తాను.",
+            "roman": "reepu neenu vastaanu.",
+            "en": "Tomorrow I will come.",
+            "image": "come"
+          },
+          {
+            "te": "రేపు కలుద్దాం.",
+            "roman": "reepu kaluddaam.",
+            "en": "Let's meet tomorrow.",
+            "image": "greet"
+          },
+          {
+            "te": "రేపు నేను ఆఫీసుకి వెళ్తాను.",
+            "roman": "reepu neenu aafiisuki veLtaanu.",
+            "en": "Tomorrow I will go to the office.",
+            "image": "office"
           }
         ]
       }
@@ -2784,6 +3489,24 @@
               "bus",
               "rice"
             ]
+          },
+          {
+            "say": "మేము వెళ్తాం.",
+            "answer": "we",
+            "choices": [
+              "we",
+              "water",
+              "rice"
+            ]
+          },
+          {
+            "say": "మనం కాఫీ తాగుదాం.",
+            "answer": "coffee",
+            "choices": [
+              "coffee",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -2820,7 +3543,21 @@
           "manam veldaam",
           "manam veldam",
           "మనం వెళ్దాం"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "మనం వెళ్దామా?",
+            "roman": "manam veLdaamaa?",
+            "en": "Shall we go?",
+            "image": "we"
+          },
+          "prompt": "Invite the other person: let's go.",
+          "accept": [
+            "manam veLdaam",
+            "manam veldam",
+            "మనం వెళ్దాం"
+          ]
+        }
       },
       "cards": [
         {
@@ -2853,6 +3590,24 @@
             "roman": "meemu reepu vastaam.",
             "en": "We will come tomorrow.",
             "image": "come"
+          },
+          {
+            "te": "మనం వెళ్దాం.",
+            "roman": "manam veLdaam.",
+            "en": "Let's go. (you too)",
+            "image": "we"
+          },
+          {
+            "te": "మేము వెళ్తాం.",
+            "roman": "meemu veLtaam.",
+            "en": "We will go. (not you)",
+            "image": "we"
+          },
+          {
+            "te": "మనం కాఫీ తాగుదాం.",
+            "roman": "manam kaafii taagudaam.",
+            "en": "Let's drink coffee.",
+            "image": "coffee"
           }
         ]
       }
@@ -2929,6 +3684,15 @@
               "coffee",
               "mother"
             ]
+          },
+          {
+            "say": "ఇది ఇవ్వండి.",
+            "answer": "shop",
+            "choices": [
+              "shop",
+              "water",
+              "rice"
+            ]
           }
         ]
       },
@@ -2972,7 +3736,21 @@
           "idi ivvandi",
           "ఇది ఎంత",
           "ఇది ఇవ్వండి"
-        ]
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఏం కావాలి?",
+            "roman": "eem kaavaali?",
+            "en": "What do you want?",
+            "image": "shop"
+          },
+          "prompt": "Ask them to give this.",
+          "accept": [
+            "idi ivvanDi",
+            "idi ivvandi",
+            "ఇది ఇవ్వండి"
+          ]
+        }
       },
       "cards": [
         {
@@ -3025,6 +3803,12 @@
             "roman": "ammaa, neenu vaccaanu.",
             "en": "Mom, I came.",
             "image": "mother"
+          },
+          {
+            "te": "ఇది ఎంత?",
+            "roman": "idi enta?",
+            "en": "How much is this?",
+            "image": "shop"
           }
         ]
       },
@@ -3052,6 +3836,989 @@
             "intiki veltanu",
             "ఇంటికి వెళ్తాను",
             "నేను ఇంటికి వెళ్తాను"
+          ]
+        ]
+      }
+    },
+    {
+      "reviewStatus": "pending-native-review",
+      "id": "l21",
+      "unitId": "u5",
+      "title": "Now, morning, evening",
+      "goal": "Say when something happens: now, morning, or evening.",
+      "image": "morning",
+      "ear": {
+        "contrast": "short-long-vowel",
+        "prompt": "Same or different?",
+        "trials": [
+          {
+            "a": "ఇప్పుడు",
+            "b": "ఇప్పుడు",
+            "same": true,
+            "hint": "ippuDu"
+          },
+          {
+            "a": "కల",
+            "b": "కాలు",
+            "same": false,
+            "hint": "kala / kaalu"
+          }
+        ]
+      },
+      "scene": {
+        "intro": "A day moving from morning to evening.",
+        "lines": [
+          {
+            "te": "ఇప్పుడు ఉదయం.",
+            "roman": "ippuDu udayam.",
+            "en": "It is morning now.",
+            "image": "morning"
+          },
+          {
+            "te": "ఇప్పుడు సాయంత్రం.",
+            "roman": "ippuDu saayantram.",
+            "en": "It is evening now.",
+            "image": "evening"
+          },
+          {
+            "te": "నేను ఇప్పుడు వస్తాను.",
+            "roman": "neenu ippuDu vastaanu.",
+            "en": "I will come now.",
+            "image": "come"
+          },
+          {
+            "te": "ఎప్పుడు వస్తారు?",
+            "roman": "eppuDu vastaaru?",
+            "en": "When will you come?",
+            "image": "wait"
+          }
+        ],
+        "questions": [
+          {
+            "say": "ఇప్పుడు ఉదయం.",
+            "answer": "morning",
+            "choices": [
+              "morning",
+              "evening",
+              "shop"
+            ]
+          },
+          {
+            "say": "ఇప్పుడు సాయంత్రం.",
+            "answer": "evening",
+            "choices": [
+              "evening",
+              "morning",
+              "bus"
+            ]
+          },
+          {
+            "say": "నేను ఇప్పుడు వస్తాను.",
+            "answer": "come",
+            "choices": [
+              "come",
+              "sit",
+              "rice"
+            ]
+          }
+        ]
+      },
+      "pattern": {
+        "frame": "ఇప్పుడు ___",
+        "roman": "ippuDu ___",
+        "tip": "ఇప్పుడు = now. ఉదయం = morning. సాయంత్రం = evening.",
+        "items": [
+          {
+            "te": "ఇప్పుడు ఉదయం.",
+            "roman": "ippuDu udayam.",
+            "en": "It is morning now.",
+            "image": "morning"
+          },
+          {
+            "te": "ఇప్పుడు సాయంత్రం.",
+            "roman": "ippuDu saayantram.",
+            "en": "It is evening now.",
+            "image": "evening"
+          },
+          {
+            "te": "నేను ఇప్పుడు వస్తాను.",
+            "roman": "neenu ippuDu vastaanu.",
+            "en": "I will come now.",
+            "image": "come"
+          }
+        ]
+      },
+      "speak": {
+        "repeats": [
+          {
+            "te": "నేను ఇప్పుడు వస్తాను.",
+            "roman": "neenu ippuDu vastaanu.",
+            "en": "I will come now.",
+            "image": ""
+          }
+        ],
+        "prompt": "Say that you will come now.",
+        "accept": [
+          "neenu ippuDu vastaanu",
+          "nenu ippudu vastanu",
+          "నేను ఇప్పుడు వస్తాను"
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఎప్పుడు వస్తారు?",
+            "roman": "eppuDu vastaaru?",
+            "en": "When will you come?",
+            "image": "come"
+          },
+          "prompt": "Say that you will come now.",
+          "accept": [
+            "neenu ippuDu vastaanu",
+            "nenu ippudu vastanu",
+            "నేను ఇప్పుడు వస్తాను"
+          ]
+        }
+      },
+      "cards": [
+        {
+          "id": "c-ippuDu",
+          "front": "audio",
+          "te": "ఇప్పుడు",
+          "roman": "ippuDu",
+          "en": "now",
+          "image": ""
+        },
+        {
+          "id": "c-udayam",
+          "front": "picture",
+          "te": "ఉదయం",
+          "roman": "udayam",
+          "en": "morning",
+          "image": "morning"
+        },
+        {
+          "id": "c-saayantram",
+          "front": "picture",
+          "te": "సాయంత్రం",
+          "roman": "saayantram",
+          "en": "evening",
+          "image": "evening"
+        }
+      ],
+      "story": {
+        "lines": [
+          {
+            "te": "నమస్కారం.",
+            "roman": "namaskaaram.",
+            "en": "Hello.",
+            "image": "greet"
+          },
+          {
+            "te": "ఇప్పుడు ఉదయం.",
+            "roman": "ippuDu udayam.",
+            "en": "It is morning now.",
+            "image": "morning"
+          },
+          {
+            "te": "నేను ఇప్పుడు వస్తాను.",
+            "roman": "neenu ippuDu vastaanu.",
+            "en": "I will come now.",
+            "image": "come"
+          },
+          {
+            "te": "సాయంత్రం కలుద్దాం.",
+            "roman": "saayantram kaluddaam.",
+            "en": "Let's meet in the evening.",
+            "image": "evening"
+          },
+          {
+            "te": "ఇప్పుడు సాయంత్రం.",
+            "roman": "ippuDu saayantram.",
+            "en": "It is evening now.",
+            "image": "evening"
+          }
+        ]
+      }
+    },
+    {
+      "reviewStatus": "pending-native-review",
+      "id": "l22",
+      "unitId": "u5",
+      "title": "I am not well",
+      "goal": "Say you are not well and ask for a doctor or medicine.",
+      "image": "sick",
+      "ear": {
+        "contrast": "dental-retroflex",
+        "prompt": "Same or different?",
+        "trials": [
+          {
+            "a": "పాత",
+            "b": "పాట",
+            "same": false,
+            "hint": "paata / paaTa"
+          }
+        ]
+      },
+      "scene": {
+        "intro": "Someone does not feel well.",
+        "lines": [
+          {
+            "te": "నాకు బాగోలేదు.",
+            "roman": "naaku baagoleedu.",
+            "en": "I am not well.",
+            "image": "sick"
+          },
+          {
+            "te": "నాకు తలనొప్పి.",
+            "roman": "naaku talanoppi.",
+            "en": "I have a headache.",
+            "image": "sick"
+          },
+          {
+            "te": "నాకు మందు కావాలి.",
+            "roman": "naaku mandu kaavaali.",
+            "en": "I need medicine.",
+            "image": "medicine"
+          },
+          {
+            "te": "డాక్టర్ కావాలి.",
+            "roman": "DaakTar kaavaali.",
+            "en": "I need a doctor.",
+            "image": "doctor"
+          }
+        ],
+        "questions": [
+          {
+            "say": "నాకు బాగోలేదు.",
+            "answer": "sick",
+            "choices": [
+              "sick",
+              "well",
+              "coffee"
+            ]
+          },
+          {
+            "say": "నాకు మందు కావాలి.",
+            "answer": "medicine",
+            "choices": [
+              "medicine",
+              "rice",
+              "song"
+            ]
+          },
+          {
+            "say": "డాక్టర్ కావాలి.",
+            "answer": "doctor",
+            "choices": [
+              "doctor",
+              "mother",
+              "bus"
+            ]
+          }
+        ]
+      },
+      "pattern": {
+        "frame": "నాకు ___ కావాలి",
+        "roman": "naaku ___ kaavaali",
+        "tip": "The same want-frame works for medicine and a doctor.",
+        "items": [
+          {
+            "te": "నాకు మందు కావాలి.",
+            "roman": "naaku mandu kaavaali.",
+            "en": "I need medicine.",
+            "image": "medicine"
+          },
+          {
+            "te": "డాక్టర్ కావాలి.",
+            "roman": "DaakTar kaavaali.",
+            "en": "I need a doctor.",
+            "image": "doctor"
+          },
+          {
+            "te": "నాకు నీళ్ళు కావాలి.",
+            "roman": "naaku niillu kaavaali.",
+            "en": "I want water.",
+            "image": "water"
+          }
+        ]
+      },
+      "speak": {
+        "repeats": [
+          {
+            "te": "నాకు బాగోలేదు.",
+            "roman": "naaku baagoleedu.",
+            "en": "I am not well.",
+            "image": ""
+          }
+        ],
+        "prompt": "Say that you are not well.",
+        "accept": [
+          "naaku baagoleedu",
+          "naku bagoledu",
+          "నాకు బాగోలేదు"
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఏం కావాలి?",
+            "roman": "eem kaavaali?",
+            "en": "What do you need?",
+            "image": "doctor"
+          },
+          "prompt": "Say that you need a doctor.",
+          "accept": [
+            "DaakTar kaavaali",
+            "doctor kavali",
+            "డాక్టర్ కావాలి"
+          ]
+        }
+      },
+      "cards": [
+        {
+          "id": "c-baagoleedu",
+          "front": "audio",
+          "te": "బాగోలేదు",
+          "roman": "baagoleedu",
+          "en": "not well",
+          "image": ""
+        },
+        {
+          "id": "c-mandu",
+          "front": "picture",
+          "te": "మందు",
+          "roman": "mandu",
+          "en": "medicine",
+          "image": "medicine"
+        },
+        {
+          "id": "c-daakTar",
+          "front": "picture",
+          "te": "డాక్టర్",
+          "roman": "DaakTar",
+          "en": "doctor",
+          "image": "doctor"
+        }
+      ],
+      "story": {
+        "lines": [
+          {
+            "te": "ఎలా ఉన్నారు?",
+            "roman": "elaa unnaaru?",
+            "en": "How are you?",
+            "image": "greet"
+          },
+          {
+            "te": "నాకు బాగోలేదు.",
+            "roman": "naaku baagoleedu.",
+            "en": "I am not well.",
+            "image": "sick"
+          },
+          {
+            "te": "నాకు మందు కావాలి.",
+            "roman": "naaku mandu kaavaali.",
+            "en": "I need medicine.",
+            "image": "medicine"
+          },
+          {
+            "te": "డాక్టర్ కావాలి.",
+            "roman": "DaakTar kaavaali.",
+            "en": "I need a doctor.",
+            "image": "doctor"
+          },
+          {
+            "te": "నాకు తలనొప్పి.",
+            "roman": "naaku talanoppi.",
+            "en": "I have a headache.",
+            "image": "sick"
+          }
+        ]
+      }
+    },
+    {
+      "reviewStatus": "pending-native-review",
+      "id": "l23",
+      "unitId": "u5",
+      "title": "Left, right, here",
+      "goal": "Follow simple directions: left, right, here, and there.",
+      "image": "places",
+      "ear": {
+        "contrast": "short-long-vowel",
+        "prompt": "Same or different?",
+        "trials": [
+          {
+            "a": "పులి",
+            "b": "పూలు",
+            "same": false,
+            "hint": "puli / puulu"
+          }
+        ]
+      },
+      "scene": {
+        "intro": "An auto driver asks where to go.",
+        "lines": [
+          {
+            "te": "ఎడమ వైపు వెళ్ళండి.",
+            "roman": "eDama vaipu veLLanDi.",
+            "en": "Please go left.",
+            "image": "left"
+          },
+          {
+            "te": "కుడి వైపు వెళ్ళండి.",
+            "roman": "kuDi vaipu veLLanDi.",
+            "en": "Please go right.",
+            "image": "right"
+          },
+          {
+            "te": "ఇక్కడ ఆగండి.",
+            "roman": "ikkaDa aaganDi.",
+            "en": "Please stop here.",
+            "image": "places"
+          },
+          {
+            "te": "అక్కడ ఉంది.",
+            "roman": "akkaDa undi.",
+            "en": "It is there.",
+            "image": "shop"
+          }
+        ],
+        "questions": [
+          {
+            "say": "ఎడమ వైపు వెళ్ళండి.",
+            "answer": "left",
+            "choices": [
+              "left",
+              "right",
+              "shop"
+            ]
+          },
+          {
+            "say": "కుడి వైపు వెళ్ళండి.",
+            "answer": "right",
+            "choices": [
+              "right",
+              "left",
+              "bus"
+            ]
+          },
+          {
+            "say": "ఇక్కడ ఆగండి.",
+            "answer": "places",
+            "choices": [
+              "places",
+              "home",
+              "song"
+            ]
+          }
+        ]
+      },
+      "pattern": {
+        "frame": "___ వైపు వెళ్ళండి",
+        "roman": "___ vaipu veLLanDi",
+        "tip": "ఎడమ = left. కుడి = right. ఇక్కడ = here. అక్కడ = there.",
+        "items": [
+          {
+            "te": "ఎడమ వైపు వెళ్ళండి.",
+            "roman": "eDama vaipu veLLanDi.",
+            "en": "Please go left.",
+            "image": "left"
+          },
+          {
+            "te": "కుడి వైపు వెళ్ళండి.",
+            "roman": "kuDi vaipu veLLanDi.",
+            "en": "Please go right.",
+            "image": "right"
+          },
+          {
+            "te": "ఇక్కడ ఆగండి.",
+            "roman": "ikkaDa aaganDi.",
+            "en": "Please stop here.",
+            "image": "places"
+          }
+        ]
+      },
+      "speak": {
+        "repeats": [
+          {
+            "te": "ఇక్కడ ఆగండి.",
+            "roman": "ikkaDa aaganDi.",
+            "en": "Please stop here.",
+            "image": ""
+          }
+        ],
+        "prompt": "Ask the driver to stop here.",
+        "accept": [
+          "ikkaDa aaganDi",
+          "ikkada agandi",
+          "ఇక్కడ ఆగండి"
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఎక్కడ ఆగాలి?",
+            "roman": "ekkaDa aagaali?",
+            "en": "Where should I stop?",
+            "image": "places"
+          },
+          "prompt": "Ask them to stop here.",
+          "accept": [
+            "ikkaDa aaganDi",
+            "ikkada agandi",
+            "ఇక్కడ ఆగండి"
+          ]
+        }
+      },
+      "cards": [
+        {
+          "id": "c-eDama",
+          "front": "picture",
+          "te": "ఎడమ",
+          "roman": "eDama",
+          "en": "left",
+          "image": "left"
+        },
+        {
+          "id": "c-kuDi",
+          "front": "picture",
+          "te": "కుడి",
+          "roman": "kuDi",
+          "en": "right",
+          "image": "right"
+        },
+        {
+          "id": "c-ikkaDa",
+          "front": "audio",
+          "te": "ఇక్కడ",
+          "roman": "ikkaDa",
+          "en": "here",
+          "image": ""
+        }
+      ],
+      "story": {
+        "lines": [
+          {
+            "te": "ఆటోలో ఇంటికి వెళ్తాను.",
+            "roman": "aaTolo inTiki veLtaanu.",
+            "en": "I go home by auto.",
+            "image": "auto"
+          },
+          {
+            "te": "ఎడమ వైపు వెళ్ళండి.",
+            "roman": "eDama vaipu veLLanDi.",
+            "en": "Please go left.",
+            "image": "left"
+          },
+          {
+            "te": "కుడి వైపు వెళ్ళండి.",
+            "roman": "kuDi vaipu veLLanDi.",
+            "en": "Please go right.",
+            "image": "right"
+          },
+          {
+            "te": "ఇక్కడ ఆగండి.",
+            "roman": "ikkaDa aaganDi.",
+            "en": "Please stop here.",
+            "image": "home"
+          },
+          {
+            "te": "అక్కడ ఉంది.",
+            "roman": "akkaDa undi.",
+            "en": "It is there.",
+            "image": "shop"
+          }
+        ]
+      }
+    },
+    {
+      "reviewStatus": "pending-native-review",
+      "id": "l24",
+      "unitId": "u5",
+      "title": "Wait, call, later",
+      "goal": "Ask someone to wait, call, or come later.",
+      "image": "phone",
+      "ear": {
+        "contrast": "dental-retroflex",
+        "prompt": "Same or different?",
+        "trials": [
+          {
+            "a": "పాత",
+            "b": "పాట",
+            "same": false,
+            "hint": "paata / paaTa"
+          }
+        ]
+      },
+      "scene": {
+        "intro": "A short phone plan.",
+        "lines": [
+          {
+            "te": "ఒక నిమిషం ఆగండి.",
+            "roman": "oka nimisham aaganDi.",
+            "en": "Please wait a minute.",
+            "image": "wait"
+          },
+          {
+            "te": "ఫోన్ చేయండి.",
+            "roman": "phon ceeyanDi.",
+            "en": "Please call.",
+            "image": "phone"
+          },
+          {
+            "te": "నేను తర్వాత వస్తాను.",
+            "roman": "neenu tarvaata vastaanu.",
+            "en": "I will come later.",
+            "image": "come"
+          },
+          {
+            "te": "రేపు ఫోన్ చేయండి.",
+            "roman": "reepu phon ceeyanDi.",
+            "en": "Please call tomorrow.",
+            "image": "phone"
+          }
+        ],
+        "questions": [
+          {
+            "say": "ఒక నిమిషం ఆగండి.",
+            "answer": "wait",
+            "choices": [
+              "wait",
+              "come",
+              "rice"
+            ]
+          },
+          {
+            "say": "ఫోన్ చేయండి.",
+            "answer": "phone",
+            "choices": [
+              "phone",
+              "shop",
+              "song"
+            ]
+          },
+          {
+            "say": "నేను తర్వాత వస్తాను.",
+            "answer": "come",
+            "choices": [
+              "come",
+              "sit",
+              "bus"
+            ]
+          }
+        ]
+      },
+      "pattern": {
+        "frame": "___ చేయండి / తర్వాత ___",
+        "roman": "___ ceeyanDi / tarvaata ___",
+        "tip": "తర్వాత = later. ఫోన్ చేయండి = please call.",
+        "items": [
+          {
+            "te": "ఫోన్ చేయండి.",
+            "roman": "phon ceeyanDi.",
+            "en": "Please call.",
+            "image": "phone"
+          },
+          {
+            "te": "నేను తర్వాత వస్తాను.",
+            "roman": "neenu tarvaata vastaanu.",
+            "en": "I will come later.",
+            "image": "come"
+          },
+          {
+            "te": "ఒక నిమిషం ఆగండి.",
+            "roman": "oka nimisham aaganDi.",
+            "en": "Please wait a minute.",
+            "image": "wait"
+          }
+        ]
+      },
+      "speak": {
+        "repeats": [
+          {
+            "te": "నేను తర్వాత వస్తాను.",
+            "roman": "neenu tarvaata vastaanu.",
+            "en": "I will come later.",
+            "image": ""
+          }
+        ],
+        "prompt": "Say that you will come later.",
+        "accept": [
+          "neenu tarvaata vastaanu",
+          "nenu tarvata vastanu",
+          "నేను తర్వాత వస్తాను"
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఎప్పుడు వస్తారు?",
+            "roman": "eppuDu vastaaru?",
+            "en": "When will you come?",
+            "image": "come"
+          },
+          "prompt": "Say that you will come later.",
+          "accept": [
+            "neenu tarvaata vastaanu",
+            "nenu tarvata vastanu",
+            "నేను తర్వాత వస్తాను"
+          ]
+        }
+      },
+      "cards": [
+        {
+          "id": "c-tarvaata",
+          "front": "audio",
+          "te": "తర్వాత",
+          "roman": "tarvaata",
+          "en": "later",
+          "image": ""
+        },
+        {
+          "id": "c-phon",
+          "front": "picture",
+          "te": "ఫోన్ చేయండి",
+          "roman": "phon ceeyanDi",
+          "en": "please call",
+          "image": "phone"
+        }
+      ],
+      "story": {
+        "lines": [
+          {
+            "te": "నమస్కారం.",
+            "roman": "namaskaaram.",
+            "en": "Hello.",
+            "image": "greet"
+          },
+          {
+            "te": "ఒక నిమిషం ఆగండి.",
+            "roman": "oka nimisham aaganDi.",
+            "en": "Please wait a minute.",
+            "image": "wait"
+          },
+          {
+            "te": "నేను తర్వాత వస్తాను.",
+            "roman": "neenu tarvaata vastaanu.",
+            "en": "I will come later.",
+            "image": "come"
+          },
+          {
+            "te": "రేపు ఫోన్ చేయండి.",
+            "roman": "reepu phon ceeyanDi.",
+            "en": "Please call tomorrow.",
+            "image": "phone"
+          },
+          {
+            "te": "ఫోన్ చేయండి.",
+            "roman": "phon ceeyanDi.",
+            "en": "Please call.",
+            "image": "phone"
+          }
+        ]
+      }
+    },
+    {
+      "reviewStatus": "pending-native-review",
+      "id": "l25",
+      "unitId": "u5",
+      "title": "Help and time check",
+      "goal": "Say you are not well, ask for a doctor, and say when you will come.",
+      "image": "doctor",
+      "checkpoint": true,
+      "ear": {
+        "contrast": "short-long-vowel",
+        "prompt": "Same or different?",
+        "trials": [
+          {
+            "a": "కల",
+            "b": "కాలు",
+            "same": false,
+            "hint": "kala / kaalu"
+          },
+          {
+            "a": "పాత",
+            "b": "పాట",
+            "same": false,
+            "hint": "paata / paaTa"
+          }
+        ]
+      },
+      "scene": {
+        "intro": "A short help scene. Listen, then tap.",
+        "lines": [
+          {
+            "te": "నాకు బాగోలేదు.",
+            "roman": "naaku baagoleedu.",
+            "en": "I am not well.",
+            "image": "sick"
+          },
+          {
+            "te": "డాక్టర్ కావాలి.",
+            "roman": "DaakTar kaavaali.",
+            "en": "I need a doctor.",
+            "image": "doctor"
+          },
+          {
+            "te": "నేను తర్వాత వస్తాను.",
+            "roman": "neenu tarvaata vastaanu.",
+            "en": "I will come later.",
+            "image": "come"
+          },
+          {
+            "te": "ఇక్కడ ఆగండి.",
+            "roman": "ikkaDa aaganDi.",
+            "en": "Please stop here.",
+            "image": "places"
+          }
+        ],
+        "questions": [
+          {
+            "say": "నాకు బాగోలేదు.",
+            "answer": "sick",
+            "choices": [
+              "sick",
+              "well",
+              "shop"
+            ]
+          },
+          {
+            "say": "డాక్టర్ కావాలి.",
+            "answer": "doctor",
+            "choices": [
+              "doctor",
+              "coffee",
+              "bus"
+            ]
+          },
+          {
+            "say": "నేను తర్వాత వస్తాను.",
+            "answer": "come",
+            "choices": [
+              "come",
+              "rice",
+              "song"
+            ]
+          }
+        ]
+      },
+      "pattern": {
+        "frame": "నాకు ___ . నేను తర్వాత ___",
+        "roman": "naaku ___ . neenu tarvaata ___",
+        "tip": "Recycle not-well, doctor, and later in one turn.",
+        "items": [
+          {
+            "te": "నాకు బాగోలేదు.",
+            "roman": "naaku baagoleedu.",
+            "en": "I am not well.",
+            "image": "sick"
+          },
+          {
+            "te": "డాక్టర్ కావాలి.",
+            "roman": "DaakTar kaavaali.",
+            "en": "I need a doctor.",
+            "image": "doctor"
+          },
+          {
+            "te": "నేను తర్వాత వస్తాను.",
+            "roman": "neenu tarvaata vastaanu.",
+            "en": "I will come later.",
+            "image": "come"
+          }
+        ]
+      },
+      "speak": {
+        "repeats": [
+          {
+            "te": "నాకు బాగోలేదు. డాక్టర్ కావాలి.",
+            "roman": "naaku baagoleedu. DaakTar kaavaali.",
+            "en": "I am not well. I need a doctor.",
+            "image": ""
+          }
+        ],
+        "prompt": "Say you are not well and that you need a doctor.",
+        "accept": [
+          "naaku baagoleedu",
+          "DaakTar kaavaali",
+          "నాకు బాగోలేదు",
+          "డాక్టర్ కావాలి"
+        ],
+        "followUp": {
+          "ask": {
+            "te": "ఎప్పుడు వస్తారు?",
+            "roman": "eppuDu vastaaru?",
+            "en": "When will you come?",
+            "image": "come"
+          },
+          "prompt": "Say that you will come later.",
+          "accept": [
+            "neenu tarvaata vastaanu",
+            "nenu tarvata vastanu",
+            "నేను తర్వాత వస్తాను"
+          ]
+        }
+      },
+      "cards": [
+        {
+          "id": "c-help-later",
+          "front": "audio",
+          "te": "నేను తర్వాత వస్తాను",
+          "roman": "neenu tarvaata vastaanu",
+          "en": "I will come later",
+          "image": ""
+        }
+      ],
+      "story": {
+        "lines": [
+          {
+            "te": "ఎలా ఉన్నారు?",
+            "roman": "elaa unnaaru?",
+            "en": "How are you?",
+            "image": "greet"
+          },
+          {
+            "te": "నాకు బాగోలేదు. డాక్టర్ కావాలి.",
+            "roman": "naaku baagoleedu. DaakTar kaavaali.",
+            "en": "I am not well. I need a doctor.",
+            "image": "doctor"
+          },
+          {
+            "te": "ఇక్కడ ఆగండి.",
+            "roman": "ikkaDa aaganDi.",
+            "en": "Please stop here.",
+            "image": "places"
+          },
+          {
+            "te": "నేను తర్వాత వస్తాను.",
+            "roman": "neenu tarvaata vastaanu.",
+            "en": "I will come later.",
+            "image": "come"
+          },
+          {
+            "te": "నాకు బాగోలేదు.",
+            "roman": "naaku baagoleedu.",
+            "en": "I am not well.",
+            "image": "sick"
+          }
+        ]
+      },
+      "cando": {
+        "listen": "నాకు బాగోలేదు. డాక్టర్ కావాలి. నేను తర్వాత వస్తాను.",
+        "listenAnswer": "doctor",
+        "listenChoices": [
+          "not well, needs a doctor, will come later",
+          "buying coffee at a shop",
+          "counting to five"
+        ],
+        "speakPrompt": "Say you are not well, ask for a doctor, and say you will come later.",
+        "speakAccept": [
+          [
+            "naaku baagoleedu",
+            "naku bagoledu",
+            "నాకు బాగోలేదు"
+          ],
+          [
+            "DaakTar kaavaali",
+            "doctor kavali",
+            "డాక్టర్ కావాలి"
+          ],
+          [
+            "tarvaata vastaanu",
+            "tarvata vastanu",
+            "తర్వాత వస్తాను",
+            "నేను తర్వాత వస్తాను"
           ]
         ]
       }

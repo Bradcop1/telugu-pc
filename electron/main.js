@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain } from "electron";
+import { app, BrowserWindow, dialog, ipcMain } from "electron";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,6 +20,7 @@ function createWindow() {
     minHeight: 700,
     backgroundColor: "#f4efe4",
     autoHideMenuBar: true,
+    icon: join(root, "assets", "icon.ico"),
     webPreferences: {
       preload: join(__dirname, "preload.cjs"),
       contextIsolation: true,
@@ -38,6 +39,25 @@ app.whenReady().then(() => {
   ipcMain.handle("progress:save", (_event, data) => {
     writeFileSync(progressPath(), JSON.stringify(data, null, 2), "utf8");
     return true;
+  });
+  ipcMain.handle("progress:export", async (_event, payload) => {
+    const result = await dialog.showSaveDialog({
+      title: "Export Telugu for PC progress",
+      defaultPath: "telugu-pc-progress.json",
+      filters: [{ name: "JSON", extensions: ["json"] }],
+    });
+    if (result.canceled || !result.filePath) return false;
+    writeFileSync(result.filePath, payload, "utf8");
+    return true;
+  });
+  ipcMain.handle("progress:import", async () => {
+    const result = await dialog.showOpenDialog({
+      title: "Import Telugu for PC progress",
+      filters: [{ name: "JSON", extensions: ["json"] }],
+      properties: ["openFile"],
+    });
+    if (result.canceled || !result.filePaths[0]) return null;
+    return readFileSync(result.filePaths[0], "utf8");
   });
   ipcMain.handle("content:load", () => {
     return {

@@ -34,7 +34,17 @@ const LANGUAGE_AGES = [
     label: "5 years old",
     blurb: "Everyday talk: shop, auto, and greet at home.",
   },
+  {
+    id: "age-6",
+    years: 6,
+    afterLesson: "l25",
+    label: "6 years old",
+    blurb: "Help talk: time, not feeling well, and simple directions.",
+  },
 ];
+
+const EAR_VOICES = ["shruti", "mohan", "kiran"];
+const CHECKPOINT_UNITS = { l07: "u1", l12: "u2", l16: "u3", l20: "u4", l25: "u5" };
 
 const STEPS = ["ear", "scene", "pattern", "speak", "review", "story"];
 const STEP_LABELS = {
@@ -85,6 +95,11 @@ const state = {
   certificate: null,
   micStream: null,
   showScriptChart: false,
+  speakPhase: "repeat",
+  speakRevealed: false,
+  fluency: false,
+  scriptTried: false,
+  scriptRevealed: false,
 };
 
 const stage = document.getElementById("stage");
@@ -129,6 +144,11 @@ function migrateProgress(raw) {
   LANGUAGE_AGES.forEach((age) => {
     if (progress.completedLessons.includes(age.afterLesson) && !progress.certificates.includes(age.id)) {
       progress.certificates.push(age.id);
+    }
+  });
+  Object.entries(CHECKPOINT_UNITS).forEach(([lessonId, unitId]) => {
+    if (progress.completedLessons.includes(lessonId) && !progress.canDoPassed.includes(unitId)) {
+      progress.canDoPassed.push(unitId);
     }
   });
   if (progress.seenIntro == null) progress.seenIntro = progress.completedLessons.length > 0;
@@ -198,7 +218,10 @@ function dueCards() {
 }
 
 function nextLesson() {
-  return state.course.lessons.find((lesson) => !state.progress.completedLessons.includes(lesson.id));
+  return (
+    state.course.lessons.find((lesson, index) => !state.progress.completedLessons.includes(lesson.id) && lessonUnlocked(lesson, index)) ||
+    state.course.lessons.find((lesson) => !state.progress.completedLessons.includes(lesson.id))
+  );
 }
 
 function earnedAges() {
@@ -218,7 +241,31 @@ function languageAgeLabel() {
 function lessonUnlocked(lesson, index) {
   if (index === 0) return true;
   const prev = state.course.lessons[index - 1];
-  return state.progress.completedLessons.includes(prev.id);
+  if (!state.progress.completedLessons.includes(prev.id)) return false;
+  if (prev.unitId !== lesson.unitId) return state.progress.canDoPassed.includes(prev.unitId);
+  return true;
+}
+
+function earVoicePair(index) {
+  return [EAR_VOICES[index % EAR_VOICES.length], EAR_VOICES[(index + 1) % EAR_VOICES.length]];
+}
+
+function yesterdayStamp() {
+  const day = new Date();
+  day.setDate(day.getDate() - 1);
+  const month = String(day.getMonth() + 1).padStart(2, "0");
+  const date = String(day.getDate()).padStart(2, "0");
+  return `${day.getFullYear()}-${month}-${date}`;
+}
+
+function completedLessons() {
+  return state.course.lessons.filter((lesson) => state.progress.completedLessons.includes(lesson.id));
+}
+
+function fluencyLesson() {
+  const done = completedLessons();
+  if (!done.length) return null;
+  return done[Math.floor(Math.random() * done.length)];
 }
 
 function pic(key) {
@@ -436,13 +483,19 @@ function setView(view) {
   render();
 }
 
-function startLesson(lesson) {
-  const replaying = state.progress.completedLessons.includes(lesson.id);
+function startLesson(lesson, { fluency = false } = {}) {
+  const index = state.course.lessons.findIndex((item) => item.id === lesson.id);
+  const replaying = fluency || state.progress.completedLessons.includes(lesson.id);
+  if (!replaying && !lessonUnlocked(lesson, index)) {
+    setView("path");
+    return;
+  }
   if (dueCards().length && !replaying) {
     setView("review");
     return;
   }
   state.lesson = lesson;
+  state.fluency = fluency;
   state.stepIndex = 0;
   state.earIndex = 0;
   state.sceneIndex = 0;
@@ -459,6 +512,8 @@ function startLesson(lesson) {
   state.candoHeard = false;
   state.recorded = false;
   state.chunks = [];
+  state.speakPhase = "repeat";
+  state.speakRevealed = false;
   clearEarPick();
   setFeedback("");
   state.view = "lesson";
@@ -498,8 +553,9 @@ function startWeek0() {
 async function playWeek0() {
   const trial = state.week0Trials[state.week0Index];
   if (!trial) return;
-  await speak(trial.a, { voice: "shruti" });
-  await speak(trial.b, { voice: "mohan" });
+  const [first, second] = earVoicePair(state.week0Index);
+  await speak(trial.a, { voice: first });
+  await speak(trial.b, { voice: second });
 }
 
 async function playCurrent() {
@@ -509,8 +565,9 @@ async function playCurrent() {
   if (step === "ear") {
     const trial = lesson.ear.trials[state.earIndex];
     if (!trial) return;
-    await speak(trial.a, { voice: "shruti" });
-    await speak(trial.b, { voice: "mohan" });
+    const [first, second] = earVoicePair(state.earIndex);
+    await speak(trial.a, { voice: first });
+    await speak(trial.b, { voice: second });
   } else if (step === "scene") {
     const q = lesson.scene.questions[state.sceneIndex];
     if (q) await speak(q.say);
@@ -519,7 +576,8 @@ async function playCurrent() {
     const item = lesson.pattern.items[Math.min(state.patternHeard, lesson.pattern.items.length - 1)];
     if (item) await speak(item.te);
   } else if (step === "speak") {
-    if (lesson.speak.repeats[0]) await speak(lesson.speak.repeats[0].te);
+    if (state.speakPhase === "follow" && lesson.speak.followUp?.ask) await speak(lesson.speak.followUp.ask.te);
+    else if (lesson.speak.repeats[0]) await speak(lesson.speak.repeats[0].te);
   } else if (step === "review") {
     const card = state.reviewQueue[state.reviewIndex];
     if (card) await speak(card.te);
@@ -595,20 +653,31 @@ function renderHome() {
             <h2>Week 0 ear practice</h2>
             <p class="muted">${
               state.progress.completedLessons.length
-                ? "Optional ear practice for short vs long vowels and dental vs retroflex, in two voices."
-                : "Hear short vs long vowels and dental vs retroflex, in two voices, before the first lesson."
+                ? "Optional ear practice for short vs long vowels and dental vs retroflex, in three voices."
+                : "Hear short vs long vowels and dental vs retroflex, in three voices, before the first lesson."
             }</p>
             <button class="btn" id="startWeek0">Start ear practice</button>
           </div>`
     }
     <div class="panel" style="margin-top:16px">
       <h2>${lesson ? lesson.title : "Course complete"}</h2>
-      <p class="muted">${lesson ? lesson.goal : "You finished the first 20 lessons."}</p>
+      <p class="muted">${lesson ? lesson.goal : "You finished the spoken path. Replay old lessons for fluency."}</p>
       ${due ? `<p>Due reviews are waiting. Finish those cards before a new lesson.</p>` : ""}
       <div class="row">
         ${lesson ? `<button class="btn" id="startToday">${due ? "Review first" : "Start today's session"}</button>` : ""}
         <button class="btn secondary" id="goReview">Review due cards</button>
+        ${completedLessons().length ? `<button class="btn secondary" id="startFluency">Fluency replay</button>` : ""}
       </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h2>Progress backup</h2>
+      <p class="muted">Export streak, cards, and certificates so a reinstall does not wipe them.</p>
+      <div class="row">
+        <button class="btn secondary" id="exportProgress">Export progress</button>
+        <button class="btn secondary" id="importProgress">Import progress</button>
+        <input id="importFile" type="file" accept="application/json" hidden />
+      </div>
+      ${feedbackHtml()}
     </div>
   `;
   document.getElementById("startWeek0")?.addEventListener("click", () => startWeek0());
@@ -617,6 +686,12 @@ function renderHome() {
     else startLesson(lesson);
   });
   document.getElementById("goReview")?.addEventListener("click", () => setView("review"));
+  document.getElementById("startFluency")?.addEventListener("click", () => {
+    const replay = fluencyLesson();
+    if (replay) startLesson(replay, { fluency: true });
+  });
+  document.getElementById("exportProgress")?.addEventListener("click", () => exportProgress());
+  document.getElementById("importProgress")?.addEventListener("click", () => importProgress());
 }
 
 function renderWeek0() {
@@ -634,7 +709,7 @@ function renderWeek0() {
   }
   stage.innerHTML = `
     <h1>Week 0 ear practice</h1>
-    <p class="lead">${trial.title}. Two voices: Shruti, then Mohan.</p>
+    <p class="lead">${trial.title}. Two of three voices play in turn: Shruti, Mohan, and Kiran.</p>
     <div class="panel">
       <p>Are the two words the same or different?</p>
       <div class="row">
@@ -698,7 +773,7 @@ function renderCertificate() {
 }
 
 function renderPath() {
-  stage.innerHTML = `<h1>Path</h1><p class="lead">Finish each lesson loop to unlock the next. Unit checks sit at the end of each unit.</p>
+  stage.innerHTML = `<h1>Path</h1><p class="lead">Finish each lesson loop to unlock the next. The next unit stays locked until the can-do check passes. Finished lessons can be replayed for fluency.</p>
     <div class="panel certificate-mini" style="margin-bottom:16px">
       <div class="muted">Language age</div>
       <div class="stat">${languageAgeLabel()}</div>
@@ -717,7 +792,7 @@ function renderPath() {
       btn.className = "lesson-link";
       btn.disabled = !open;
       btn.innerHTML = `<span>${lesson.title}${lesson.checkpoint ? " · check" : ""}</span><span>${done ? "Done" : open ? "Open" : "Locked"}</span>`;
-      btn.addEventListener("click", () => startLesson(lesson));
+      btn.addEventListener("click", () => startLesson(lesson, { fluency: done }));
       wrap.appendChild(btn);
     });
     stage.appendChild(wrap);
@@ -796,19 +871,26 @@ function renderScript() {
   const item = pack.items[state.scriptItem];
   stage.innerHTML = `
     <h1>Script Lab</h1>
-    <p class="lead">Short recognition practice. This stays beside the speaking path.</p>
+    <p class="lead">Hear the sound, then type the romanization. The letter stays hidden until you try.</p>
     <div class="row" style="margin-bottom:12px">
       ${state.scriptLab.packs
         .map((p, i) => `<button class="btn ${i === state.scriptPack ? "" : "secondary"}" data-pack="${i}">${p.title}</button>`)
         .join("")}
     </div>
     <div class="panel">
-      ${showScript() ? `<div class="big-te te">${item.te}</div>` : `<p class="muted">Listen, then choose the sound.</p>`}
+      ${
+        state.scriptRevealed
+          ? `${showScript() ? `<div class="big-te te">${item.te}</div>` : ""}<div class="roman">${item.roman}</div>`
+          : `<p class="muted">Listen first. The letter and romanization stay hidden.</p>`
+      }
       <div class="row">
         <button class="btn" id="playLetter">Play</button>
         <button class="btn secondary" id="toggleChart">${state.showScriptChart ? "Hide chart" : "Show chart"}</button>
       </div>
-      <div class="choice-grid" style="margin-top:16px" id="letterChoices"></div>
+      <div class="row" style="margin-top:16px">
+        <input id="scriptInput" type="text" placeholder="Type the romanization" />
+        <button class="btn" id="checkScript">Check</button>
+      </div>
       ${feedbackHtml()}
     </div>
     ${
@@ -826,35 +908,36 @@ function renderScript() {
         : ""
     }
   `;
-  const choices = [item, ...pack.items.filter((x) => x.te !== item.te).sort(() => Math.random() - 0.5).slice(0, 2)];
-  choices.sort(() => Math.random() - 0.5);
-  const box = document.getElementById("letterChoices");
-  choices.forEach((choice) => {
-    const btn = document.createElement("button");
-    btn.className = "choice";
-    btn.textContent = showRoman() ? choice.roman : showScript() ? choice.te : "Sound";
-    if (!showRoman() && showScript()) btn.classList.add("te");
-    btn.onclick = () => {
-      const ok = choice.te === item.te;
-      setFeedback(ok ? "Yes." : "Try again.", ok ? "good" : "bad");
-      if (ok) {
-        state.scriptItem = (state.scriptItem + 1) % pack.items.length;
-      }
-      renderScript();
-    };
-    box.appendChild(btn);
-  });
   document.getElementById("toggleChart").onclick = () => {
     state.showScriptChart = !state.showScriptChart;
     renderScript();
   };
   document.getElementById("playLetter").onclick = () => speak(item.te);
+  document.getElementById("checkScript").onclick = () => {
+    const value = document.getElementById("scriptInput").value;
+    state.scriptTried = true;
+    const ok = matchesAccept(value, [item.roman, item.te]);
+    state.scriptRevealed = true;
+    if (ok) {
+      setFeedback("Yes. Next letter.", "good");
+      state.scriptItem = (state.scriptItem + 1) % pack.items.length;
+      state.scriptTried = false;
+      state.scriptRevealed = false;
+    } else {
+      setFeedback("Not yet. The letter is showing now. Play again, then type a closer try.", "bad");
+    }
+    renderScript();
+    if (!ok) document.getElementById("scriptInput").value = value;
+  };
   stage.querySelectorAll("[data-pack]").forEach((btn) => {
     btn.onclick = () => {
       state.scriptPack = Number(btn.dataset.pack);
       state.scriptItem = 0;
+      state.scriptTried = false;
+      state.scriptRevealed = false;
       setFeedback("");
       renderScript();
+      speak(pack.items[0].te);
     };
   });
 }
@@ -866,8 +949,8 @@ function lessonChrome(inner) {
     <div class="banner">Audio is development Telugu speech until a native speaker records and reviews every line.</div>
     <div class="lesson-head">
       <div>
-        <h1>${lesson.title}</h1>
-        <p class="lead">${lesson.goal}</p>
+        <h1>${lesson.title}${state.fluency ? " · fluency" : ""}</h1>
+        <p class="lead">${state.fluency ? "Replay a finished lesson. Listen and speak again." : lesson.goal}</p>
       </div>
       <button class="btn ghost" id="exitLesson">Back</button>
     </div>
@@ -904,7 +987,7 @@ function renderLesson() {
     lessonChrome(`
       <h2>Ear warmup</h2>
       <p>${lesson.ear.prompt}</p>
-      <p class="muted">Heard ${state.earIndex + 1} of ${lesson.ear.trials.length}. Two voices play in turn.</p>
+      <p class="muted">Heard ${state.earIndex + 1} of ${lesson.ear.trials.length}. Two of three voices play in turn.</p>
       <div class="row">
         <button class="btn" id="replay">Replay</button>
       </div>
@@ -1035,15 +1118,24 @@ function renderLesson() {
       }
     };
   } else if (step === "speak") {
-    const model = lesson.speak.repeats[0];
+    const follow = lesson.speak.followUp;
+    const inFollow = state.speakPhase === "follow" && follow;
+    const model = inFollow ? follow.ask : lesson.speak.repeats[0];
+    const accept = inFollow ? follow.accept : lesson.speak.accept;
+    const prompt = inFollow ? follow.prompt : lesson.speak.prompt;
     lessonChrome(`
-      <h2>Say it back</h2>
-      <p>${lesson.speak.prompt}</p>
-      ${lineHtml(model, { gloss: state.showGloss })}
+      <h2>${inFollow ? "Answer the question" : "Say it back"}</h2>
+      <p>${prompt}</p>
+      ${
+        state.speakRevealed
+          ? lineHtml(inFollow ? { ...model, en: follow.ask.en } : model, { gloss: state.showGloss })
+          : `<p class="muted">Listen first. The model text stays hidden until you record or type a try.</p>`
+      }
       <div class="row">
-        <button class="btn" id="replay">Play model</button>
+        <button class="btn" id="replay">${inFollow ? "Play question" : "Play model"}</button>
         <button class="btn secondary" id="recordBtn">Record</button>
         <button class="btn secondary" id="playMine" ${state.recorded ? "" : "disabled"}>Play mine</button>
+        <button class="btn secondary" id="showModel">${state.speakRevealed ? "Hide model" : "Show model"}</button>
         <button class="btn secondary" id="showGloss">Show English</button>
       </div>
       <p class="muted">Record, play the model, then play yours. Typing is the fallback if the mic is blocked. The line has to match.</p>
@@ -1056,18 +1148,35 @@ function renderLesson() {
     document.getElementById("replay").onclick = () => playCurrent();
     document.getElementById("recordBtn").onclick = toggleRecord;
     document.getElementById("playMine").onclick = playMine;
+    document.getElementById("showModel").onclick = () => {
+      state.speakRevealed = !state.speakRevealed;
+      renderLesson();
+    };
     document.getElementById("showGloss").onclick = () => {
       state.showGloss = true;
+      state.speakRevealed = true;
       renderLesson();
     };
     document.getElementById("checkSpeak").onclick = () => {
       const value = document.getElementById("speakInput").value;
+      state.speakRevealed = true;
       if (!normalizeAnswer(value)) {
         setFeedback("Say the line, then type what you said so it can be checked.", "bad");
         renderLesson();
         return;
       }
-      if (matchesAccept(value, lesson.speak.accept)) {
+      if (matchesAccept(value, accept)) {
+        if (!inFollow && follow) {
+          state.speakPhase = "follow";
+          state.speakRevealed = false;
+          state.showGloss = false;
+          state.recorded = false;
+          state.chunks = [];
+          setFeedback("Good. Now answer the next question.", "good");
+          renderLesson();
+          playCurrent();
+          return;
+        }
         setFeedback("Understood. Speak step finished.", "good");
         advanceStep();
       } else {
@@ -1286,6 +1395,8 @@ function advanceStep() {
   setFeedback("");
   state.showGloss = false;
   state.attempted = false;
+  state.speakRevealed = false;
+  state.speakPhase = "repeat";
   state.stepIndex += 1;
   if (state.stepIndex >= lessonSteps(state.lesson).length) {
     completeLesson();
@@ -1304,14 +1415,27 @@ function advanceStep() {
 async function completeLesson() {
   const lesson = state.lesson;
   const id = lesson.id;
+  if (state.fluency) {
+    const today = todayStamp();
+    if (state.progress.lastSessionDate !== today) {
+      state.progress.streak = state.progress.lastSessionDate === yesterdayStamp() ? state.progress.streak + 1 : 1;
+      state.progress.lastSessionDate = today;
+    }
+    await saveProgress();
+    state.lesson = null;
+    state.fluency = false;
+    setView("home");
+    setFeedback("Fluency replay finished.", "good");
+    render();
+    return;
+  }
   if (lesson.cando && !state.progress.canDoPassed.includes(lesson.unitId)) {
     state.progress.canDoPassed.push(lesson.unitId);
   }
   if (!state.progress.completedLessons.includes(id)) state.progress.completedLessons.push(id);
   const today = todayStamp();
   if (state.progress.lastSessionDate !== today) {
-    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    state.progress.streak = state.progress.lastSessionDate === yesterday ? state.progress.streak + 1 : 1;
+    state.progress.streak = state.progress.lastSessionDate === yesterdayStamp() ? state.progress.streak + 1 : 1;
     state.progress.lastSessionDate = today;
   }
   const milestone = LANGUAGE_AGES.find((age) => age.afterLesson === id);
@@ -1346,6 +1470,7 @@ async function toggleRecord() {
       state.micStream?.getTracks().forEach((track) => track.stop());
       state.micStream = null;
       state.recorded = true;
+      state.speakRevealed = true;
       const playMineBtn = document.getElementById("playMine");
       if (playMineBtn) playMineBtn.disabled = false;
       setFeedback("Recording saved. Play the model, then play yours, then type the line.", "good");
@@ -1363,6 +1488,60 @@ function playMine() {
   if (!state.chunks.length) return;
   const blob = new Blob(state.chunks, { type: "audio/webm" });
   new Audio(URL.createObjectURL(blob)).play();
+}
+
+async function exportProgress() {
+  const payload = JSON.stringify(state.progress, null, 2);
+  if (window.teluguPC?.exportProgress) {
+    const saved = await window.teluguPC.exportProgress(payload);
+    setFeedback(saved ? "Progress exported." : "Export cancelled.");
+    render();
+    return;
+  }
+  const blob = new Blob([payload], { type: "application/json" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "telugu-pc-progress.json";
+  link.click();
+  URL.revokeObjectURL(link.href);
+  setFeedback("Progress exported.", "good");
+  render();
+}
+
+async function importProgress() {
+  if (window.teluguPC?.importProgress) {
+    const raw = await window.teluguPC.importProgress();
+    if (!raw) {
+      setFeedback("Import cancelled.");
+      render();
+      return;
+    }
+    applyImportedProgress(raw);
+    return;
+  }
+  const input = document.getElementById("importFile");
+  input.onchange = async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    applyImportedProgress(await file.text());
+  };
+  input.click();
+}
+
+async function applyImportedProgress(raw) {
+  try {
+    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    state.progress = migrateProgress(parsed);
+    romanToggle.checked = state.progress.romanization !== false;
+    scriptToggle.checked = state.progress.script !== false;
+    setPace(state.progress.audioSlow !== false);
+    await saveProgress();
+    setFeedback("Progress imported.", "good");
+    render();
+  } catch {
+    setFeedback("That file is not a Telugu for PC progress backup.", "bad");
+    render();
+  }
 }
 
 function render() {
@@ -1392,10 +1571,13 @@ paceSlow.addEventListener("click", () => setPace(true));
 paceNatural.addEventListener("click", () => setPace(false));
 document.addEventListener("keydown", (event) => {
   const typing = event.target && ["INPUT", "TEXTAREA"].includes(event.target.tagName);
-  if (event.code === "Space" && !typing && (state.view === "lesson" || state.view === "week0")) {
+  if (event.code === "Space" && !typing && (state.view === "lesson" || state.view === "week0" || state.view === "script")) {
     event.preventDefault();
     if (state.view === "week0") playWeek0();
-    else playCurrent();
+    else if (state.view === "script") {
+      const pack = state.scriptLab.packs[state.scriptPack];
+      speak(pack.items[state.scriptItem].te);
+    } else playCurrent();
   }
   if (event.code === "Enter" && state.view === "lesson" && currentStep() === "pattern") {
     document.getElementById("nextPattern")?.click();

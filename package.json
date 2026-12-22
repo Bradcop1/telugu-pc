@@ -8,8 +8,42 @@
     "start": "electron .",
     "web": "node tools/serve.mjs",
     "build-course": "node tools/build-course.mjs",
-    "audio": "node tools/generate-audio.mjs"
+    "audio": "node tools/generate-audio.mjs",
+    "dist": "electron-builder --win nsis"
   },
-  "keywords": ["telugu", "language-learning"],
-  "license": "ISC"
+  "keywords": [
+    "telugu",
+    "language-learning"
+  ],
+  "license": "ISC",
+  "author": "Bradcop1",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "msedge-tts": "^2.1.1"
+  },
+  "build": {
+    "appId": "com.bradcop.telugupc",
+    "productName": "Telugu for PC",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**",
+      "src/**",
+      "content/**",
+      "assets/**",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Telugu for PC",
+      "createDesktopShortcut": true
+    }
+  }
 }
