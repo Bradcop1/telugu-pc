@@ -41,10 +41,31 @@ const LANGUAGE_AGES = [
     label: "6 years old",
     blurb: "Help talk: time, not feeling well, and simple directions.",
   },
+  {
+    id: "age-7",
+    years: 7,
+    afterLesson: "l30",
+    label: "7 years old",
+    blurb: "Home talk: rooms, morning routine, and small requests.",
+  },
+  {
+    id: "age-8",
+    years: 8,
+    afterLesson: "l35",
+    label: "8 years old",
+    blurb: "Meal talk: hungry, taste, and asking for a little more.",
+  },
+  {
+    id: "age-9",
+    years: 9,
+    afterLesson: "l40",
+    label: "9 years old",
+    blurb: "Town talk: where a place is, tickets, and getting lost.",
+  },
 ];
 
 const EAR_VOICES = ["shruti", "mohan", "kiran"];
-const CHECKPOINT_UNITS = { l07: "u1", l12: "u2", l16: "u3", l20: "u4", l25: "u5" };
+const CHECKPOINT_UNITS = { l07: "u1", l12: "u2", l16: "u3", l20: "u4", l25: "u5", l30: "u6", l35: "u7", l40: "u8" };
 
 const STEPS = ["ear", "scene", "pattern", "speak", "review", "story"];
 const STEP_LABELS = {

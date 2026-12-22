@@ -1,6 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { moreUnits, MORE_FOLLOW_UPS } from "./more-units.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -1368,6 +1369,7 @@ const lessons = [
       ],
     },
   }),
+  ...moreUnits(lesson, L),
 ];
 
 const FOLLOW_UPS = {
@@ -1396,9 +1398,10 @@ const FOLLOW_UPS = {
   l23: { ask: L("ఎక్కడ ఆగాలి?", "ekkaDa aagaali?", "Where should I stop?", "places"), prompt: "Ask them to stop here.", accept: ["ikkaDa aaganDi", "ikkada agandi", "ఇక్కడ ఆగండి"] },
   l24: { ask: L("ఎప్పుడు వస్తారు?", "eppuDu vastaaru?", "When will you come?", "come"), prompt: "Say that you will come later.", accept: ["neenu tarvaata vastaanu", "nenu tarvata vastanu", "నేను తర్వాత వస్తాను"] },
   l25: { ask: L("ఎప్పుడు వస్తారు?", "eppuDu vastaaru?", "When will you come?", "come"), prompt: "Say that you will come later.", accept: ["neenu tarvaata vastaanu", "nenu tarvata vastanu", "నేను తర్వాత వస్తాను"] },
+  ...MORE_FOLLOW_UPS,
 };
 
-const PICTURE_POOL = ["water", "rice", "coffee", "tea", "shirt", "song", "temple", "hello", "well", "yes", "no", "confused", "wait", "come", "sit", "mother", "father", "brother", "sister", "want", "seat", "bus", "home", "office", "go", "we", "shop", "auto", "numbers", "greet", "slow", "talk", "morning", "evening", "sick", "medicine", "doctor", "left", "right", "places", "phone"];
+const PICTURE_POOL = ["water", "rice", "coffee", "tea", "shirt", "song", "temple", "hello", "well", "yes", "no", "confused", "wait", "come", "sit", "mother", "father", "brother", "sister", "want", "seat", "bus", "home", "office", "go", "we", "shop", "auto", "numbers", "greet", "slow", "talk", "morning", "evening", "sick", "medicine", "doctor", "left", "right", "places", "phone", "kitchen", "bedroom", "bathroom", "door", "light", "window", "meal", "spicy", "sweet", "bank", "station", "train", "ticket", "lost"];
 
 function addSceneQuestion(item, line) {
   if (!line?.image || item.scene.questions.some((q) => q.say === line.te)) return false;
@@ -1435,6 +1438,9 @@ const course = {
     { id: "u3", title: "Places and movement", cando: "Say where you are going and ask where someone is going." },
     { id: "u4", title: "Past, plans, and we", cando: "Buy one item, tell an auto where to go, and greet at home." },
     { id: "u5", title: "Time, health, and help", cando: "Say you are not well, ask for a doctor, and say when you will come." },
+    { id: "u6", title: "Home and routine", cando: "Name a room, say you get up in the morning, and ask someone to open the door." },
+    { id: "u7", title: "Food and meals", cando: "Say you are hungry, that the food is tasty, and ask for a little more." },
+    { id: "u8", title: "Town and getting around", cando: "Ask where the station is, buy a ticket, and say you go by train." },
   ],
   lessons,
 };

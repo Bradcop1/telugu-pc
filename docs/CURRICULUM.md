@@ -1,4 +1,4 @@
-# First 20 lessons
+# Course lessons
 
 Spoken Standard Telugu. Each lesson uses the six-step loop in `PEDAGOGY.md`. Cards are mined only from that lesson’s scene.
 
@@ -123,6 +123,69 @@ Spoken Standard Telugu. Each lesson uses the six-step loop in `PEDAGOGY.md`. Car
 
 ### Lesson 25. Help and time check
 - Can-do: say you are not well, ask for a doctor, and say you will come later
+
+## Unit 6 — Home and routine
+
+### Lesson 26. Rooms in the house
+- Scene: `ఇది వంటగది`, `ఇది పడకగది`, `ఇది స్నానాల గది`
+- Speak: `ఇది వంటగది`
+
+### Lesson 27. Morning routine
+- Scene: `నేను ఉదయం లేస్తాను`, `నేను స్నానం చేస్తాను`, `నేను రాత్రి పడుకుంటాను`
+- Speak: `నేను ఉదయం లేస్తాను`
+
+### Lesson 28. Door, light, window
+- Scene: `తలుపు తెరవండి`, `లైట్ వేయండి`, `కిటికీ మూయండి`
+- Speak: `తలుపు తెరవండి`
+
+### Lesson 29. House work
+- Scene: `నేను ఇల్లు శుభ్రం చేస్తాను`, `నేను బట్టలు ఉతుకుతాను`
+- Speak: `నేను ఇల్లు శుభ్రం చేస్తాను`
+
+### Lesson 30. Home check
+- Can-do: name the kitchen, say you get up in the morning, and ask someone to open the door
+
+## Unit 7 — Food and meals
+
+### Lesson 31. Hungry and meals
+- Scene: `నాకు ఆకలిగా ఉంది`, `టిఫిన్`, `భోజనం`
+- Speak: `నాకు ఆకలిగా ఉంది`
+
+### Lesson 32. Taste
+- Scene: `రుచిగా ఉంది`, `కారంగా ఉంది`, `తీపిగా ఉంది`
+- Speak: `ఇది రుచిగా ఉంది`
+
+### Lesson 33. At the table
+- Scene: `ఇంకొంచెం వేయండి`, `చాలు`
+- Speak: `ఇంకొంచెం వేయండి`
+
+### Lesson 34. I like this
+- Scene: `నాకు ఇది ఇష్టం`, `ఇష్టం లేదు`
+- Speak: `నాకు ఇది ఇష్టం`
+
+### Lesson 35. Meal check
+- Can-do: say you are hungry, that the food is tasty, and ask for a little more
+
+## Unit 8 — Town and getting around
+
+### Lesson 36. Where is it?
+- Scene: `బ్యాంకు ఎక్కడ ఉంది?`, `స్టేషన్ ఎక్కడ ఉంది?`
+- Speak: `స్టేషన్ ఎక్కడ ఉంది?`
+
+### Lesson 37. Bus, train, walk
+- Scene: `బస్సులో వెళ్తాను`, `రైలులో వెళ్తాను`, `నడిచి వెళ్తాను`
+- Speak: `నేను రైలులో వెళ్తాను`
+
+### Lesson 38. Tickets
+- Scene: `టికెట్ కావాలి`, `ఎంత దూరం?`
+- Speak: `ఒక టికెట్ ఇవ్వండి`
+
+### Lesson 39. I am lost
+- Scene: `నేను తప్పిపోయాను`, `ఈ చిరునామా ఎక్కడ ఉంది?`
+- Speak: `నేను తప్పిపోయాను`
+
+### Lesson 40. Town check
+- Can-do: ask where the station is, buy a ticket, and say you go by train
 
 ## Sound pack (Week 0)
 
