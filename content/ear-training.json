@@ -1,0 +1,22 @@
+{
+  "title": "Week 0 ear pack",
+  "reviewStatus": "pending-native-review",
+  "voices": ["shruti", "mohan"],
+  "contrasts": [
+    {
+      "id": "vowel-length",
+      "title": "Short vs long vowels",
+      "pairs": [
+        { "a": "కల", "b": "కాలు", "aRoman": "kala", "bRoman": "kaalu", "aEn": "dream", "bEn": "leg" },
+        { "a": "పులి", "b": "పూలు", "aRoman": "puli", "bRoman": "puulu", "aEn": "tiger", "bEn": "flowers" }
+      ]
+    },
+    {
+      "id": "dental-retroflex",
+      "title": "Dental vs retroflex",
+      "pairs": [
+        { "a": "పాత", "b": "పాట", "aRoman": "paata", "bRoman": "paaTa", "aEn": "old", "bEn": "song" }
+      ]
+    }
+  ]
+}

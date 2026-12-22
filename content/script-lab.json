@@ -1,0 +1,65 @@
+{
+  "title": "Script Lab",
+  "reviewStatus": "pending-native-review",
+  "packs": [
+    {
+      "id": "vowels",
+      "title": "Vowels",
+      "items": [
+        { "te": "అ", "roman": "a", "hint": "short a, as in about" },
+        { "te": "ఆ", "roman": "aa", "hint": "long aa" },
+        { "te": "ఇ", "roman": "i", "hint": "short i" },
+        { "te": "ఈ", "roman": "ii", "hint": "long ii" },
+        { "te": "ఉ", "roman": "u", "hint": "short u" },
+        { "te": "ఊ", "roman": "uu", "hint": "long uu" },
+        { "te": "ఎ", "roman": "e", "hint": "short e" },
+        { "te": "ఏ", "roman": "ee", "hint": "long ee" },
+        { "te": "ఐ", "roman": "ai", "hint": "ai as in aisle" },
+        { "te": "ఒ", "roman": "o", "hint": "short o" },
+        { "te": "ఓ", "roman": "oo", "hint": "long oo" },
+        { "te": "ఔ", "roman": "au", "hint": "au" }
+      ]
+    },
+    {
+      "id": "ka-gunintaalu",
+      "title": "క with vowel signs",
+      "items": [
+        { "te": "క", "roman": "ka", "hint": "inherent a" },
+        { "te": "కా", "roman": "kaa", "hint": "aa sign" },
+        { "te": "కి", "roman": "ki", "hint": "i sign" },
+        { "te": "కీ", "roman": "kii", "hint": "ii sign" },
+        { "te": "కు", "roman": "ku", "hint": "u sign" },
+        { "te": "కూ", "roman": "kuu", "hint": "uu sign" },
+        { "te": "కె", "roman": "ke", "hint": "e sign" },
+        { "te": "కే", "roman": "kee", "hint": "ee sign" },
+        { "te": "కై", "roman": "kai", "hint": "ai sign" },
+        { "te": "కొ", "roman": "ko", "hint": "o sign" },
+        { "te": "కో", "roman": "koo", "hint": "oo sign" },
+        { "te": "కౌ", "roman": "kau", "hint": "au sign" }
+      ]
+    },
+    {
+      "id": "consonants",
+      "title": "First consonants",
+      "items": [
+        { "te": "క", "roman": "ka", "hint": "k" },
+        { "te": "గ", "roman": "ga", "hint": "g" },
+        { "te": "చ", "roman": "ca", "hint": "ch" },
+        { "te": "జ", "roman": "ja", "hint": "j" },
+        { "te": "ట", "roman": "Ta", "hint": "retroflex T" },
+        { "te": "డ", "roman": "Da", "hint": "retroflex D" },
+        { "te": "త", "roman": "ta", "hint": "dental t" },
+        { "te": "ద", "roman": "da", "hint": "dental d" },
+        { "te": "న", "roman": "na", "hint": "n" },
+        { "te": "ప", "roman": "pa", "hint": "p" },
+        { "te": "బ", "roman": "ba", "hint": "b" },
+        { "te": "మ", "roman": "ma", "hint": "m" },
+        { "te": "య", "roman": "ya", "hint": "y" },
+        { "te": "ర", "roman": "ra", "hint": "r" },
+        { "te": "ల", "roman": "la", "hint": "l" },
+        { "te": "వ", "roman": "va", "hint": "v" },
+        { "te": "స", "roman": "sa", "hint": "s" }
+      ]
+    }
+  ]
+}

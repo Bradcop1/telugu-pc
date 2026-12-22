@@ -1,0 +1,15 @@
+{
+  "name": "telugu-pc",
+  "version": "1.0.0",
+  "description": "A PC desktop Telugu course for English speakers.",
+  "main": "electron/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "web": "node tools/serve.mjs",
+    "build-course": "node tools/build-course.mjs",
+    "audio": "node tools/generate-audio.mjs"
+  },
+  "keywords": ["telugu", "language-learning"],
+  "license": "ISC"
+}

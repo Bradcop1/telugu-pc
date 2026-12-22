@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Telugu for PC</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="nav">
+        <div class="brand">
+          <span class="brand-mark">తె</span>
+          <div>
+            <strong>Telugu for PC</strong>
+            <small>Spoken Standard Telugu</small>
+          </div>
+        </div>
+        <nav>
+          <button data-view="home" class="nav-btn active">Today</button>
+          <button data-view="path" class="nav-btn">Path</button>
+          <button data-view="review" class="nav-btn">Review</button>
+          <button data-view="script" class="nav-btn">Script Lab</button>
+        </nav>
+        <div class="nav-foot">
+          <label class="toggle"><input type="checkbox" id="romanToggle" checked /> Romanization</label>
+          <label class="toggle"><input type="checkbox" id="scriptToggle" checked /> Telugu script</label>
+          <p class="hint">Space replays audio. Enter continues.</p>
+        </div>
+      </aside>
+      <main id="stage" class="stage"></main>
+    </div>
+    <script src="./pictures.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
